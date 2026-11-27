@@ -1,0 +1,2 @@
+# LF — 07 Receber Issues
+@Maestro: leia `.lefabrique/intake/maestro-pending.json`, `manifest.json` e os briefings pendentes. Para cada `(task_id, source_hash)` não reconhecido execute `lf-validar-intake`; gere parecer rastreável em `.lefabrique/avaliacoes/<ID>/<SHA>.md`. Somente após análise efetiva execute `python scripts/lf_maestro_ack.py --out .lefabrique/intake --task-id ID --hash HASH --disposition BLOCKED|READY_FOR_GATE`. Não encaminhe Tech Lead se faltar contrato aprovado. Registre falhas e duração.

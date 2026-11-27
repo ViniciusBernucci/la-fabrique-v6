@@ -1,0 +1,28 @@
+Usage:
+  maestri note create ["content"] [--name "Name"] [--stack ["Fichário"]] [--color C]  Create a new note on the canvas and link it to this terminal; --name pins a stable name (otherwise it follows the first line). Prints the assigned name
+  maestri note import "file.md"                        Create a note linked to a .md or .txt file; editing the note edits the file
+  maestri note import "file.md" --copy                 Create a note saved in Maestri from a copy of the file; editing the note doesn't affect the file
+  maestri note read "Note Name" [offset] [limit]       Read a note (optional line range)
+  maestri note write "Note Name" "content"             Replace a note's content entirely
+  maestri note edit "Note Name" "old text" "new text"  Replace a substring within a note
+  maestri note stack "Note Name" ["Fichário"]          File (or move) an existing note into a fichário
+  maestri note unstack "Note Name"                     Free a note from its fichário
+  maestri note delete "Note Name"                      Remove a connected note (destructive, only on explicit user request)
+  maestri note delete --stack "Fichário"               Delete a fichário and its notes
+
+A note's name follows its first line unless it was created with --name,
+so a `write` that changes the first line can rename the note. The
+response tells you the new name when that happens.
+Fichários are stacks of pages. `--stack "Name"` on create files the
+new note into that fichário, creating it if needed; `note stack` files
+or moves an existing note the same way — use it to organize stray
+notes. Omitting the name works when exactly one fichário is reachable.
+`maestri list` shows which fichário holds each note.
+--color gives the new note one of the note colors `maestri arrange
+--help` lists.
+Prefer `edit` over `write` on a note that already has content, so
+nothing is lost. Notes shown as locked by `maestri list` are read only.
+Content arguments decode \n to a newline and \t to a tab. Double the
+backslash to keep the characters literal: \\n stores \n, and \\
+stores one backslash. Other sequences pass through unchanged.
+`delete` is destructive. Only run it when the user explicitly asks.

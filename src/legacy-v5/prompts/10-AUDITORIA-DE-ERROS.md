@@ -1,0 +1,2 @@
+# LF — 10 Auditoria de erros
+@Maestro: use skill `lf-observabilidade`; leia `erros.jsonl` e execuções recentes, execute `python scripts/lf_telemetry.py report`. Apresente falhas por agente/etapa/Issue, retorno, código, evidências, causa confirmada vs hipótese, tentativas e consequência. Crie propostas rastreáveis em `melhorias/MELHORIAS-PENDENTES.md` sem modificar código/políticas automaticamente. Um erro recuperado continua no diário.

@@ -1,0 +1,14 @@
+Usage:
+  maestri workspace create "Name" --dir PATH [--from "Source"] [--group "Group"] [--folder "Folder"]
+                                                       (Maestro only) Create a workspace rooted at PATH (must exist); --from clones an existing workspace retargeted to PATH
+  maestri workspace rename "Current Name" "New Name"   (Maestro only) Rename a workspace in the sidebar
+  maestri workspace move "Name" --group "G" | --folder "F" | --root | --space "S"
+                                                       (Maestro only) Refile a workspace in the sidebar (groups/folders are created if missing), or move it to another space
+  maestri workspace list                               (Maestro only) Print the sidebar hierarchy (pinned, groups, folders, workspaces) with directories
+  maestri workspace unload "Name"                      (Maestro only) Unload a workspace, like its menu item
+
+Maestro Mode only. --dir must point at a directory that already exists.
+--from clones an existing workspace's layout, agents, and connections,
+then retargets the copy at the new directory.
+The spaces themselves (list, create, edit, move, delete) are
+`maestri space`; run `maestri space --help`.

@@ -1,0 +1,20 @@
+Usage:
+  maestri preset list                                  (Maestro only) List available agent presets for --preset, and their accounts for --account
+  maestri preset show "Name"                           (Maestro only) Print a preset's command, account and switches
+  maestri preset create "Name" [--command C] [--account A] [--maestro on|off] [--chat on|off] [--quick-start on|off]
+                                                       (Maestro only) Add an agent preset; no --command makes a plain shell
+  maestri preset set "Name" [--name N] [--command C] [--account A] [--maestro on|off] [--chat on|off] [--quick-start on|off]
+                                                       (Maestro only) Change a preset; options left out stay as they are
+  maestri preset delete "Name"                         (Maestro only) Delete a preset; terminals made from it keep running
+
+Maestro Mode only. Presets are the user's quick-start agents, also
+the values `maestri recruit --preset` takes. A preset whose CLI has
+accounts beside Default lists their names on its line, the values for
+--account; "Default" is the CLI's existing login.
+The command is one line, run as typed in a new terminal. Session resume
+finds the agent when the command launches it directly: its own flags after
+it, VAR=value assignments or a full path in front, or a shell wrapper such as
+zsh -c "claude --model opus". A personal script or a runner in front
+(op run -- claude) hides the agent, and those terminals don't resume.
+A new preset gets a random color, and its CLI's icon when Maestri knows
+the CLI, else a random icon; the user changes both in Settings.

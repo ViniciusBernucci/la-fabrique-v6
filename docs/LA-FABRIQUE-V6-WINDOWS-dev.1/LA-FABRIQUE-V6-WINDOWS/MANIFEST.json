@@ -1,0 +1,364 @@
+{
+  "product": "La Fabrique",
+  "version": "6.0.0-dev.1",
+  "distribution": "WINDOWS",
+  "status": "development_incomplete",
+  "files": {
+    "00-COMECE-AQUI.md": {
+      "sha256": "5ed227cf1173146afa1ed39f5d485cd05cb7c936cf2168dbe81c0d895dadb621",
+      "bytes": 3407
+    },
+    "README.md": {
+      "sha256": "5ed227cf1173146afa1ed39f5d485cd05cb7c936cf2168dbe81c0d895dadb621",
+      "bytes": 3407
+    },
+    "RELEASE.md": {
+      "sha256": "1a585abcea3d7b1ec0609849462b05b13889a38cd46a4e50df757d1b44d92dd8",
+      "bytes": 2793
+    },
+    "bin/lf.exe": {
+      "sha256": "23f9ea76c28d680fe294a63f283032951fb2d038e35943bc7333c47453014346",
+      "bytes": 4097536
+    },
+    "docs/01-MANUAL-TECNICO.md": {
+      "sha256": "7bae59c545cb8a2f867ffba040a85d402ab3daa12e1631b1bb11bf039d42036c",
+      "bytes": 16906
+    },
+    "docs/02-INSTALACAO-E-ONBOARDING.md": {
+      "sha256": "08e8572b58f559e31aa4d8c7ed1e629c27f01f4d21372def950c2e21f478888a",
+      "bytes": 6618
+    },
+    "docs/03-TUTORIAL-MAESTRI.md": {
+      "sha256": "091ec65c5446bc5bb5e7f5aba2dc90b1639c75c70b6cd0fdf4c883c4ed171d6c",
+      "bytes": 8929
+    },
+    "docs/04-MANUAL-OPERACIONAL.md": {
+      "sha256": "47680491cd5382ccd39921a172bf08b7c2e0caa7622ee29bda2765225f73aca8",
+      "bytes": 7444
+    },
+    "docs/05-MANUAL-DESENVOLVEDOR.md": {
+      "sha256": "b2c50b4076488a0c47ba5be8a4045e84c1eb4eebf8677859b77baf42b21e4ced",
+      "bytes": 7300
+    },
+    "docs/06-APENDICE-DECISOES.md": {
+      "sha256": "043d3ed3b9701c3ec95287699d00cdbf9c02c18c80701a64a4f08276eb9e3add",
+      "bytes": 30567
+    },
+    "docs/MATRIZ-RASTREABILIDADE.csv": {
+      "sha256": "f4a320c6c8433f655142d82bf9a7ef293059c77712cd1deffffbb9712fb8891b",
+      "bytes": 21580
+    },
+    "docs/RELATORIO-VALIDACAO.md": {
+      "sha256": "75ee855618d4d1c1c7402bb2899cdd7fd238b88b826cfb1ba9693ba7fc670ebb",
+      "bytes": 3686
+    },
+    "docs/diagrams/ambiente.dot": {
+      "sha256": "33b477c124d94ae4fa03f637746c8a4477d36dcdbe49e6ea63a9b27e7ccd4854",
+      "bytes": 639
+    },
+    "docs/diagrams/ambiente.png": {
+      "sha256": "0225d0ad00e0ed52f24832cea91f7bd4889a9b4291d22c1516dd63a2c972062b",
+      "bytes": 73807
+    },
+    "docs/diagrams/arquitetura.dot": {
+      "sha256": "64fd45d3382b6358e6e0706ee86c58e6ffdce0fe69ec0b234a48432539d3a8e9",
+      "bytes": 759
+    },
+    "docs/diagrams/arquitetura.png": {
+      "sha256": "ca25234cdd0aa286f09ad0865a1fa279562eb918642e44deef89b9218fc7a93c",
+      "bytes": 98039
+    },
+    "docs/diagrams/canvas.dot": {
+      "sha256": "241c6f0b23384ac3acecf376931c376f8395dad79b283cf8ce7470c7566a3b1c",
+      "bytes": 704
+    },
+    "docs/diagrams/canvas.png": {
+      "sha256": "01cfacfa50ebe343992cd5a467b7039d7d09c4f6d5619befda23cd101f0f87ab",
+      "bytes": 83603
+    },
+    "docs/diagrams/entrada.dot": {
+      "sha256": "e89fde7cc4cb1656d1b6604a05c9628ce0309a3d17a7cb8ddde35f9971a0aa78",
+      "bytes": 697
+    },
+    "docs/diagrams/entrada.png": {
+      "sha256": "bbdc4920c14ed823827bbec7fb8a248833a3ee207670d7ba163fd4567387034d",
+      "bytes": 81634
+    },
+    "docs/diagrams/estados.dot": {
+      "sha256": "d79fe2a867a0e9167a81649c2e20dff5882f986b34d96091806bf3be838f93b2",
+      "bytes": 690
+    },
+    "docs/diagrams/estados.png": {
+      "sha256": "1709dd8e8e2975bc740e7d84aef36d8485933d7b4443ee3c4f7f0c4b361bf850",
+      "bytes": 86699
+    },
+    "docs/diagrams/observer.dot": {
+      "sha256": "527c6ad3d636741fa23ada181b734b33d86807af32ff7b097127c7cfdbf89848",
+      "bytes": 617
+    },
+    "docs/diagrams/observer.png": {
+      "sha256": "bd0207181e32b60c9b21bfba5e47f99dce7930ab3c05ec88fb93fe531412661a",
+      "bytes": 76222
+    },
+    "docs/diagrams/paralelo.dot": {
+      "sha256": "bf9120274857a7f68d23e35f8d040f7f998c00b5c3626d7f8dfcdeee35342f99",
+      "bytes": 578
+    },
+    "docs/diagrams/paralelo.png": {
+      "sha256": "ba2ee430ca66c561180d4b540bf8f48f99f62cc27a36df3ce7d615e0137f43a0",
+      "bytes": 58382
+    },
+    "docs/diagrams/testes.dot": {
+      "sha256": "94fbb590bac33ddc3004f4f7b6a4ef7ec2fde9e3fabe7ae6eb73cd4c8a04d89c",
+      "bytes": 619
+    },
+    "docs/diagrams/testes.png": {
+      "sha256": "c0392bf2c1e571ffd61d52743b2fcf5c31b8449e3d2d24a2f909dd3860b3dc56",
+      "bytes": 74245
+    },
+    "docs/header.tex": {
+      "sha256": "2a63f30834db5f030475303f911d3cfc74f9de68dfe27682595cea55f57c6f5f",
+      "bytes": 563
+    },
+    "docs/pdf/01-MANUAL-TECNICO.pdf": {
+      "sha256": "7c4bcd06b3be6e87b94e31407edcb2de494aa463a0d49551dff94d888b4ca15c",
+      "bytes": 670590
+    },
+    "docs/pdf/02-INSTALACAO-E-ONBOARDING.pdf": {
+      "sha256": "385fd5bb407cb220e3ee22a0ba37c04e7b2d68d5abaead11aacec1d8285b17a6",
+      "bytes": 64497
+    },
+    "docs/pdf/03-TUTORIAL-MAESTRI.pdf": {
+      "sha256": "72b55fee7bc04050d607ffaa1c41afb10ef51aa3f8ea4ced26b123b25ea43102",
+      "bytes": 135333
+    },
+    "docs/pdf/04-MANUAL-OPERACIONAL.pdf": {
+      "sha256": "8d99fc5a47401ddd3f60fc3173bf43984f04dcc1cea98233c5b75dac1d8c6a92",
+      "bytes": 54928
+    },
+    "docs/pdf/05-MANUAL-DESENVOLVEDOR.pdf": {
+      "sha256": "6cdb021ce162bdb1dcd1e028ab7d658e75519fca3318d80885a0df6535a8f2f1",
+      "bytes": 55113
+    },
+    "docs/pdf/06-APENDICE-DECISOES.pdf": {
+      "sha256": "cc89981d2cef5551c20c30ce94b3e9b54ae168dc4a5a00b7523a1f0a7e749aaf",
+      "bytes": 66434
+    },
+    "installer/Install-LaFabrique.ps1": {
+      "sha256": "954677c960e42bc9082c7b8cc486ad55616e3290730126483cf2aa08d2b8ed5f",
+      "bytes": 2828
+    },
+    "installer/Onboard-Project.ps1": {
+      "sha256": "6e59eb38766c0996a1f435488f19b48521b65b6304c7d630dd9564e4e2bfe414",
+      "bytes": 2261
+    },
+    "installer/Probe-Maestri.ps1": {
+      "sha256": "b35db0ef20aae82cbcee90cecf3c5e1d8af3fc89d17660aa1ea7e0082eb0e7c8",
+      "bytes": 720
+    },
+    "installer/Register-Observer.ps1": {
+      "sha256": "15d43c64bea29586be21242c7a8f4a136d0c39ac01f5b61e3686aac2368e5467",
+      "bytes": 1471
+    },
+    "installer/Set-LF-Credential.ps1": {
+      "sha256": "70510bd57faee210025da17efc390f8a55f76d26ba29cd03955d6f9f41057cca",
+      "bytes": 1194
+    },
+    "installer/Uninstall-LaFabrique.ps1": {
+      "sha256": "399a0fb74ae265672e734ae33292a90de6e58973a2e5fd6101fd425d85c62593",
+      "bytes": 892
+    },
+    "installer/lf.ps1": {
+      "sha256": "498e1198788da584d4d575d463d1579e26905cbf209501f3dc7c56cfbfd1998d",
+      "bytes": 943
+    },
+    "prompts/01-BOOTSTRAP.md": {
+      "sha256": "31b0ed13283f1475e802c168ed2e05d67fbac1033c8ee97cd37968f3712d17ef",
+      "bytes": 147
+    },
+    "prompts/02-SYNC.md": {
+      "sha256": "b4abd7f4e320d61ccde90984169aa1c241e1edd1e9c384507570e30fc469e425",
+      "bytes": 111
+    },
+    "prompts/03-PLAN.md": {
+      "sha256": "16ec6e1dd19beb2e8b3e81caf7441da20208928d296ce63899dc3eb664452fbb",
+      "bytes": 155
+    },
+    "prompts/04-IMPLEMENT.md": {
+      "sha256": "ceca6b43292414af460a89982ead239e3679cf5ad5dc62963e2ac97179ccea1e",
+      "bytes": 195
+    },
+    "prompts/05-RECOVER.md": {
+      "sha256": "f8e8e6395c056d062b10abed4705fc2c7b5fb76432ff197be33bd8b1c4b64996",
+      "bytes": 121
+    },
+    "prompts/06-QUALITY.md": {
+      "sha256": "8c4611b8e8e904acaad31d45d10e55e76fee16aa95200268638cd49324502d73",
+      "bytes": 104
+    },
+    "prompts/07-OBSERVER.md": {
+      "sha256": "e486cfafc6dbe8714327d985b7c78483121624086ecc76891e17398f476c3158",
+      "bytes": 95
+    },
+    "prompts/08-STATUS.md": {
+      "sha256": "d784964a66a2b351876069283c8aebd5aaa9ce5b1fe24c2d0fd6c45dbdfe5a9d",
+      "bytes": 90
+    },
+    "prompts/09-CORRECAO-PR.md": {
+      "sha256": "9bfcf07def6c1f79f282971cb0973ef1be73589dfa34938752956f5016acad40",
+      "bytes": 161
+    },
+    "prompts/10-EXCECAO.md": {
+      "sha256": "e4f1163e90d038a5279bca89c6a1002aa497041f60aa6d611144cd716a3fc432",
+      "bytes": 115
+    },
+    "roles/LF-BACKEND.md": {
+      "sha256": "d00aeb1e1c721284011edb69ae7f1ed85eff19b3134e1b1ee50ef743c19d4733",
+      "bytes": 996
+    },
+    "roles/LF-FRONTEND.md": {
+      "sha256": "2a3e51761e16e4860fa72ed1132418f588fb3dc37a3bac6ca9dc0cdd482e28a3",
+      "bytes": 1084
+    },
+    "roles/LF-INTEGRADOR.md": {
+      "sha256": "8d37f59df21a2bbe4a71ef30c07c36ab6feb80eae3d5c62ed19df17abb942dc6",
+      "bytes": 894
+    },
+    "roles/LF-MAESTRO.md": {
+      "sha256": "51c996d94ac68b77f016cd8268d1e26cbf4a3ac088d66f22d61ad984f4259cc8",
+      "bytes": 1070
+    },
+    "roles/LF-REVIEW-BACKEND.md": {
+      "sha256": "30121bad811887590a2fc33adb68657cd562150c9f4dfb09d0bc01c3d0401dfc",
+      "bytes": 759
+    },
+    "roles/LF-REVIEW-FRONTEND.md": {
+      "sha256": "a02741b7fcb18a9ac4c43795883de348122a17866d0f2fa5ed2efa87f8a8ea59",
+      "bytes": 1064
+    },
+    "roles/LF-SETUP.md": {
+      "sha256": "e7654f86214e79c1ea26f2265fe98b5d2f702f3f536170b68710fd35d0824f3e",
+      "bytes": 1038
+    },
+    "roles/LF-TECH-LEAD.md": {
+      "sha256": "7d768cc1b8ea35ec19d431b16fb6fbb7a4a5e6acbd9fc371fe4e7af116190dcc",
+      "bytes": 1282
+    },
+    "schemas/README.md": {
+      "sha256": "e980df2ba294236cda89cbef95e959716a8a785cd29744e89371fbdeb27193d7",
+      "bytes": 397
+    },
+    "schemas/contract.schema.json": {
+      "sha256": "08e09d48bf4912ad8c2f3b0479f58b0f41343bd345c7f64cccf2b69495c6454e",
+      "bytes": 1753
+    },
+    "schemas/result-plan.schema.json": {
+      "sha256": "26a66e9d2eebc619e7efa11510c8e104f2d12e633f9838e1745cc5fe12462137",
+      "bytes": 310
+    },
+    "schemas/result-task.schema.json": {
+      "sha256": "cc7eb719830673eabfdab8c57bcdc650b206e18b85aa842cd3bb103c7b999e07",
+      "bytes": 439
+    },
+    "scripts/backup.py": {
+      "sha256": "88b348307aeb8f66a550e4e9cd23bad5f5df8982671ed16de45ca7f4ad807d35",
+      "bytes": 457
+    },
+    "scripts/clickup_v5.py": {
+      "sha256": "610e13c79296158d3d50fc489b508d69b38c3d0fa264e48982353d99e642a115",
+      "bytes": 10415
+    },
+    "scripts/generate_roles.py": {
+      "sha256": "7fb3a1c47012fe0238fc4a081f5789cd1eacba065fd2b8fc062767483f689bf9",
+      "bytes": 10870
+    },
+    "scripts/intake.py": {
+      "sha256": "27a2ebd85a5c06618279c203d6628d5d50a265de4d2a31ff6752129f6acbb4d6",
+      "bytes": 5864
+    },
+    "scripts/store.py": {
+      "sha256": "3bb21bb9087fc643ff6ecfe3aefd50bc81eeb665442609c31a950d342e11cbf7",
+      "bytes": 17179
+    },
+    "skills/escrever-prd-e-specs/SKILL.md": {
+      "sha256": "73ac5d69d4bcceab004187905586e252cf23720b987a2c488a04891b66a84758",
+      "bytes": 4919
+    },
+    "skills/escrever-prd-e-specs/assets/ESPECIFICACAO.md": {
+      "sha256": "4d5d27a5bdb6369a3c5657ec5fb4a3400f3976b7f56279b0a251902ffc021291",
+      "bytes": 6721
+    },
+    "skills/escrever-prd-e-specs/assets/PRD.md": {
+      "sha256": "63c549a4b833493a95b6a1ea6778cb2d77d16631fc6a44bae4d88f4421e6c57d",
+      "bytes": 2900
+    },
+    "skills/escrever-prd-e-specs/references/conferencia-e-handoff.md": {
+      "sha256": "21b9cbd2a9a6a9b5e316d8db2232feded195668330622dc0d30e2403f75c7419",
+      "bytes": 3793
+    },
+    "skills/escrever-prd-e-specs/references/entrevista-grill-me.md": {
+      "sha256": "0eec5fb17040510fc21b743a03ab62803099b34fd85c0fb355a9d3baabd074e6",
+      "bytes": 2920
+    },
+    "skills/lf-benchmark/SKILL.md": {
+      "sha256": "21ad0f58d5f883ba08c6d69267f1ca8abb1e4b96626f80d06a99f018692499d9",
+      "bytes": 418
+    },
+    "skills/lf-configurar-projeto/SKILL.md": {
+      "sha256": "a77c8e8f447d57ed0121990f3d4e927c57ced793eadec6b04ca2372dbd7748fc",
+      "bytes": 1354
+    },
+    "skills/lf-documentar-entrega/SKILL.md": {
+      "sha256": "b40c1a91f23c633fffbfdea9a4d5505a016bc8b9355c0178073941909e6684e1",
+      "bytes": 1215
+    },
+    "skills/lf-implementar-backend/SKILL.md": {
+      "sha256": "a0e62037f664ede6038286b7a205cf36c39152f3abf8530258360192e747fea1",
+      "bytes": 1314
+    },
+    "skills/lf-implementar-frontend/SKILL.md": {
+      "sha256": "25f5f3e91948d1a1522098fa323d71332837a3eecd27c785ec7928634c6cb86f",
+      "bytes": 1403
+    },
+    "skills/lf-observabilidade/SKILL.md": {
+      "sha256": "fb5f957345055dcc0f3bcdc15390e2d31e38f532d8db23c6dba202c1d904b5dd",
+      "bytes": 379
+    },
+    "skills/lf-revisar-backend/SKILL.md": {
+      "sha256": "1d19034f0e22974a2f2e49a8e8733aad7fd8afaf95005676a58d8bd118846e0e",
+      "bytes": 1084
+    },
+    "skills/lf-revisar-frontend/SKILL.md": {
+      "sha256": "9002c064746ff65424540d71b52d585d1c153b6cf7332c9b8b045b42fdeb71b3",
+      "bytes": 1390
+    },
+    "skills/lf-revisar-frontend/references/chrome-devtools-mcp-v5.md": {
+      "sha256": "cf3b0c001b9ff074412f3e640306ae198f99ecd36b162fc5130e4f5c1c00a6a1",
+      "bytes": 4680
+    },
+    "skills/lf-supervisionar/SKILL.md": {
+      "sha256": "6ee61ff56e737db8561ba22457e8b1ca1144a6ed022edec848ba15a0f6b90ef4",
+      "bytes": 1388
+    },
+    "skills/lf-tech-lead/SKILL.md": {
+      "sha256": "fab1a6704e60c0bac5f63eb794516afcdaeb8730db51a05c16e0d425b7a9e767",
+      "bytes": 1602
+    },
+    "templates/canvas-blueprint.json": {
+      "sha256": "6dd2484c7389be5b8f32fdc0db0bf126c6ecaeb36d9f9e31fef708217472ade5",
+      "bytes": 1268
+    },
+    "templates/project.example.json": {
+      "sha256": "e2d596eaf151f3a1af099544fc4598137970f1c51d94085b240441499daa5a78",
+      "bytes": 666
+    },
+    "templates/result-plan.example.json": {
+      "sha256": "a9fb978aa82ab8ae318c59fc3307e09b545e278a6cbb34fd2ab1b32a4d3d50e3",
+      "bytes": 574
+    },
+    "templates/result-task.example.json": {
+      "sha256": "d0bc3db8546e5cea815eb89d01956ae444be68df3df9bc8bc5a7503388c61f29",
+      "bytes": 143
+    }
+  }
+}

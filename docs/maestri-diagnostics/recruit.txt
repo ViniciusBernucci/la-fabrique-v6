@@ -1,0 +1,46 @@
+Usage:
+  maestri recruit "Name" [--preset P] [--role R] [--floor F] [--workspace W] [--band B] [--command C] [--dir PATH] [--account A] [--icon I] [--color C]
+                                                       (Maestro only) Spawn a teammate, auto-connected to you; --floor places it on another floor ("Ground" for the ground level), --workspace in another workspace, --band in a band
+  maestri recruit "Name" --space "Mac Studio" [--workspace W] [--floor F] [--preset P] [--role R] [--command C] [--dir PATH] [--account A] [--icon I] [--color C]
+                                                       (Maestro only) Spawn a teammate in another space, connected to you; address it as "Name @ Mac Studio > Workspace"
+  maestri recruit "New Name" --preset P --replace "Old"
+                                                       (Maestro only) Swap which agent runs on an existing teammate, in place; keeps its connections, position, and routines (the process restarts)
+  maestri recruit --replace "Old" --account A          (Maestro only) Restart a teammate on another account, keeping its agent, role, look, and connections
+
+Maestro Mode only. The new teammate lands next to you and is connected
+automatically, so you can `ask` it right away.
+`maestri preset list` prints the values for --preset, and
+`maestri role list` the values for --role. --dir must point at a
+directory that already exists. --floor places the teammate on
+another floor; pass "Ground" for the ground level. --workspace places
+it in another workspace (its ground level, or --floor there): the
+teammate starts in that workspace's directory and runs where that
+workspace runs, and you address it as "Name @ Workspace", as
+`maestri list` prints it.
+--space starts the teammate in another space, as `maestri workspace list`
+names it. In a space that shows another computer: --workspace (needed when
+that computer has several), --floor, --preset, --role and --account are that
+computer's own, and --preset or --command says what to run, since it can't
+copy you. You address it as "Name @ Space > Workspace". --band and --replace
+don't cross computers. In a space of this computer, --workspace names one of
+that space's workspaces.
+--replace swaps which agent runs on an existing teammate in place. It
+keeps the node's connections, position, and routines, restarts the
+process, and cannot be combined with --floor or --workspace.
+--account runs the teammate on one of its CLI's accounts, as
+`maestri preset list` names them; "Default" is the CLI's existing login.
+It wins over an account the preset pins; without either, a recruit that
+copies you (no --preset, no --command) runs on your account. With
+--replace alone it keeps the agent and changes only the account; the
+process restarts fresh.
+Accounts apply to Claude Code and Codex. Each lives in one place, this
+computer or a remote environment, and --account picks among those that live
+where the teammate runs. `maestri list` shows which account each
+teammate runs on.
+Without a name the teammate is called "Recruit".
+A teammate recruited onto your floor while you are in a band joins
+that band. --band "Name" puts it in another band you reach, on the
+floor it lands on (with --workspace, a band of that workspace). A band member reaches the whole band and joins
+everything the band is connected to.
+--icon and --color give the new teammate a look instead of its
+preset's, from the agent choices `maestri arrange --help` lists.

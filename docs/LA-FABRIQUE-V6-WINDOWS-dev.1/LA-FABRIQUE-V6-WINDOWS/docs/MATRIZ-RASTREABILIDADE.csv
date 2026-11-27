@@ -1,0 +1,171 @@
+﻿Decisão;Requisito consolidado;Status dev.1;Componente/evidência/pendência
+V6-001;Instalação global, independente, com versão por projeto e Git próprio;PARCIAL — lacunas explícitas;"installer; project config"
+V6-002;"Operação fora dos repos; documentação permanente dentro do produto";PARCIAL — lacunas explícitas;"project config; GitGate"
+V6-003;Descoberta interativa e revisão inicial do projeto;PARCIAL — lacunas explícitas;Onboard-Project.ps1
+V6-004;"Suportar mono/multirepo; entrega lógica única e uma PR por repo afetado";PARCIAL — lacunas explícitas;"contract; worktrees"
+V6-005;"Core multiplataforma; Windows 11 prioritário";PARCIAL — lacunas explícitas;"Go builds; installer"
+V6-006;LF Setup com skill de configuração e diagnóstico de projetos;PARCIAL — lacunas explícitas;"roles; Onboard"
+V6-007;"Início manual; processar lote elegível integralmente sem aprovação por Issue";PARCIAL — lacunas explícitas;"run planning; next-task"
+V6-008;"Operações Git autorizadas por política; merge, main push e force push proibidos";PARCIAL — lacunas explícitas;"GitGate; remote publication disabled"
+V6-009;"Resolver dúvidas técnicas via padrões; bloquear ambiguidades de negócio essenciais";PARCIAL — lacunas explícitas;"Tech Lead; BLOCKED"
+V6-010;"Recuperação limitada; terceira rodada escalar Maestro; bloquear persistência";PARCIAL — lacunas explícitas;"recover; rules"
+V6-011;Permissões por papel, não irrestritas;ESPECIFICADO MAS PENDENTE;sandbox/allowlist real pendente
+V6-012;Camadas A fixtures, B leitura local comprovada, C escrita isolada;PARCIAL — lacunas explícitas;"skills; suites mode unit/fixture"
+V6-013;"Saída de filtro reconciliada; preservar trabalho e PR; GET direto";PARCIAL — lacunas explícitas;"Intake; store"
+V6-014;"Sem limite financeiro artificial; benchmark de assinatura e quotas";PARCIAL — lacunas explícitas;"telemetry; policies"
+V6-015;Oito papéis IA e seis componentes determinísticos;PARCIAL — lacunas explícitas;"roles; code subsets"
+V6-016;Maestro supervisor de exceções, não motor procedural;PARCIAL — lacunas explícitas;"role; engine"
+V6-017;Estações visuais fixas e sessões renováveis;ESPECIFICADO MAS PENDENTE;"canvas blueprint; real session binding pending"
+V6-018;"Reutilizar sessão por especialidade/Issue; revisar independentemente";ESPECIFICADO MAS PENDENTE;"roles; renewal pending"
+V6-019;Skills FE/BE especializadas com contexto descoberto;PARCIAL — lacunas explícitas;"skills; onboarding"
+V6-020;"Documentador absorvido pelo Integrador; especialista opcional";PARCIAL — lacunas explícitas;roles
+V6-021;Provedor configurável por agente/projeto, fallback com checkpoint;ESPECIFICADO MAS PENDENTE;CLI bindings and quota integration pending
+V6-022;ClickUp e Jira implementados desde V6;PARCIAL — lacunas explícitas;"intake.py; fixtures"
+V6-023;Sincronização periódica durante lote, última coleta antes de encerrar;PARCIAL — lacunas explícitas;"sync; periodic scheduler pending"
+V6-024;PRD proporcional ao risco e complexidade;PARCIAL — lacunas explícitas;"Tech Lead skill; contract"
+V6-025;Skill escrever-prd-e-specs disponível e usada pelo Tech Lead;IMPLEMENTADO NO ARQUIVO;skills/escrever-prd-e-specs
+V6-026;Extração determinística e validação semântica, preservar descrição integral;PARCIAL — lacunas explícitas;"intake; Tech Lead"
+V6-027;Alteração durante execução: classificar impacto, preservar e replanejar;PARCIAL — lacunas explícitas;"revision; stale gate; semantic replan pending"
+V6-028;Contrato estruturado e Markdown derivado;PARCIAL — lacunas explícitas;"contract.json; notes"
+V6-029;"Context Builder; briefing por arquivo e contexto seletivo";PARCIAL — lacunas explícitas;"BeginPlan; BeginTask"
+V6-030;Onze Fichários com projeção estável por Issue;PARCIAL — lacunas explícitas;"canvas blueprint; notes"
+V6-031;Prioridade oficial, dependências, antiguidade, disponibilidade;PARCIAL — lacunas explícitas;"store ordering; task locks"
+V6-032;Núcleo Go, reaproveitar Python e Node.js;IMPLEMENTADO NO ARQUIVO;"Go; Python adapter; Orca Node pending"
+V6-033;SQLite transacional e exportações JSON/Markdown;TESTADO OFFLINE (recorte);"store.py; test_engine"
+V6-034;Engine independente até encerrar lote;PARCIAL — lacunas explícitas;"CLI; detached lifecycle pending"
+V6-035;Estados Issue, subtarefa e tentativa;TESTADO OFFLINE (recorte);"store.py; test_engine"
+V6-036;"Vagas configuráveis por agente; inicialmente uma por agente";PARCIAL — lacunas explícitas;"unique active_role; configurabilidade pendente"
+V6-037;Planejamento antecipado e pipeline contínuo;PARCIAL — lacunas explícitas;"manual independent claims; scheduler pending"
+V6-038;Despacho e conclusão estruturados com evidências verificadas;TESTADO OFFLINE (recorte);"BeginPlan/AcceptPlan; BeginTask/AcceptTask"
+V6-039;Heartbeat, PID, checkpoints e sinais de processo;PARCIAL — lacunas explícitas;"recover durable results; heartbeat pending"
+V6-040;Reconciliar automaticamente após interrupção;PARCIAL — lacunas explícitas;"recover; unknown locks preserved"
+V6-041;Timeout por atividade e progresso;PARCIAL — lacunas explícitas;"suite timeout; planning wait; process tree pending"
+V6-042;Painel Fichários e CLI, sem dashboard web;PARCIAL — lacunas explícitas;"LF-STATUS; CLI; note UI pending"
+V6-043;Worktrees por Issue com cache inteligente;PARCIAL — lacunas explícitas;"PrepareWorktree; cache pending"
+V6-044;Root central com caminhos personalizados;TESTADO OFFLINE (recorte);"worktree_root; test_engine"
+V6-045;Chave estável por Issue e branches legíveis;TESTADO OFFLINE (recorte);"worktree basename; branch scope"
+V6-046;Cache por lockfile, runtime e plataforma;ESPECIFICADO MAS PENDENTE;environment implementation pending
+V6-047;Preparação antecipada dos ambientes elegíveis;ESPECIFICADO MAS PENDENTE;environment scheduler pending
+V6-048;FE/BE paralelos segundo dependências e contrato API;PARCIAL — lacunas explícitas;"DAG; resource locks; fixture contract manual"
+V6-049;Transferência exclusiva de worktree entre implementação/review;PARCIAL — lacunas explícitas;"implementation locks; review transfer pending"
+V6-050;Conflitos por arquivos, contratos, schemas e recursos;PARCIAL — lacunas explícitas;"path/resource locks; deeper diff reconciliation pending"
+V6-051;"Base fixada por execução; atualizar checkpoints seguros";PARCIAL — lacunas explícitas;"VerifyBases; rebase/integration pending"
+V6-052;Gestão adaptativa CPU, memória, disco, portas;ESPECIFICADO MAS PENDENTE;resource telemetry pending
+V6-053;"Parar ambientes após PR; preservar worktree até merge";ESPECIFICADO MAS PENDENTE;environment stop/observer pending
+V6-054;Adaptadores Orca, Docker Compose, processos locais;ESPECIFICADO MAS PENDENTE;scripts/config real pending
+V6-055;Orca via scripts, sem depender do app aberto;ESPECIFICADO MAS PENDENTE;scripts reais não disponíveis
+V6-056;Ciclo discover/prepare/start/verify/ready/stop/destroy idempotente;PARCIAL — lacunas explícitas;"worktree prepare; service lifecycle pending"
+V6-057;Serviços sob demanda conforme contrato;ESPECIFICADO MAS PENDENTE;environment adapter pending
+V6-058;Parear FE/BE sem fallback silencioso;ESPECIFICADO MAS PENDENTE;"documentado; Orca real pendente"
+V6-059;Gate determinístico de revisão, proxy, saúde, banco e identidade;PARCIAL — lacunas explícitas;"Git revision gate only; environment pending"
+V6-060;Banco isolado provisionado automaticamente quando necessário;ESPECIFICADO MAS PENDENTE;database verifier and provisioner pending
+V6-061;Catálogo reutilizável de fixtures e dados;PARCIAL — lacunas explícitas;"templates; browser fixture harness pending"
+V6-062;Portas dinâmicas com registro e integração Orca;ESPECIFICADO MAS PENDENTE;actual allocator pending
+V6-063;Classificar e recuperar falhas de infraestrutura;PARCIAL — lacunas explícitas;"BLOCKED; structured diagnosis pending"
+V6-064;Catálogo de serviços e dependências por projeto;PARCIAL — lacunas explícitas;"environment_adapter flag; catalog pending"
+V6-065;Detectar alteração de infraestrutura e reconfigurar seletivamente;ESPECIFICADO MAS PENDENTE;drift detection pending
+V6-066;Evidências obrigatórias de saúde, startup e teardown;ESPECIFICADO MAS PENDENTE;environment evidence pending
+V6-067;"Tech Lead define; implementadores criam; LF Tests executa";TESTADO OFFLINE (recorte);"roles; Test; test_engine"
+V6-068;TDD adaptativo em bugs/regras críticas;IMPLEMENTADO NO ARQUIVO;"skills; policy"
+V6-069;Todo CA tem estratégia de verificação;TESTADO OFFLINE (recorte);"ValidatePlan; tests"
+V6-070;Catálogo executor de testes por projeto;TESTADO OFFLINE (recorte);"test_suites; Test"
+V6-071;"Armazenamento híbrido; sem CI no Git; Intranet testes locais";PARCIAL — lacunas explícitas;"GitGate blocks CI; policy; local test storage integration pending"
+V6-072;Playwright padrão e exploração por agentes;ESPECIFICADO MAS PENDENTE;real Playwright/MCP unavailable
+V6-073;Selecionar camadas A/B/C por contrato;PARCIAL — lacunas explícitas;"unit/fixture admitted; B/C blocked"
+V6-074;Portal WebKit, Chrome DevTools MCP e Playwright complementares;ESPECIFICADO MAS PENDENTE;"roles; actual integration pending"
+V6-075;Contextos de browser isolados por execução;ESPECIFICADO MAS PENDENTE;browser lifecycle pending
+V6-076;Responsividade e regressão visual conforme escopo;ESPECIFICADO MAS PENDENTE;visual harness pending
+V6-077;Validação rápida, impacto e entrega;PARCIAL — lacunas explícitas;"Test; quality retest; full integration pending"
+V6-078;Baseline distinguir falha preexistente de regressão;ESPECIFICADO MAS PENDENTE;baseline runner pending
+V6-079;Repetições limitadas e classificação de flaky;ESPECIFICADO MAS PENDENTE;retry policy documented, engine pending
+V6-080;"Login configurado no onboarding; credenciais protegidas e recuperáveis (DPAPI no Windows, não hash)";PARCIAL — lacunas explícitas;"Set-LF-Credential.ps1; login runner pending"
+V6-081;Evidências por revisão, contrato, commits e run;PARCIAL — lacunas explícitas;"TestResult; quality; review evidence pending"
+V6-082;Quality Gate determinístico antes de Draft PR;PARCIAL — lacunas explícitas;"GitGate; quality reports blockers; publication disabled"
+V6-083;Quatro riscos R1–R4 e políticas adicionais;PARCIAL — lacunas explícitas;"ValidatePlan; quality sensitive paths"
+V6-084;Review Backend orientado ao risco e gatilhos;PARCIAL — lacunas explícitas;"quality determines need; dispatch pending"
+V6-085;Review visual obrigatório com impacto de UI, proporcional;PARCIAL — lacunas explícitas;"quality conservatively requires FE review; integration pending"
+V6-086;Revisor corrige pequenos problemas localizados;ESPECIFICADO MAS PENDENTE;"role policy; correction engine pending"
+V6-087;"Autovalidação simples com retestes; independência em alto risco";ESPECIFICADO MAS PENDENTE;review gate pending
+V6-088;Preferir provedor diverso em revisão de alto risco;ESPECIFICADO MAS PENDENTE;provider configuration pending
+V6-089;Classificar problemas S0–S4 e natureza;IMPLEMENTADO NO ARQUIVO;"roles and documentation; enforcement pending"
+V6-090;"Rodadas configuráveis, inicial três; escalar Maestro";ESPECIFICADO MAS PENDENTE;automatic correction loop pending
+V6-091;Re-review focalizado e impacto ampliado quando necessário;ESPECIFICADO MAS PENDENTE;review loop pending
+V6-092;Melhorias fora de escopo registradas, não executadas;PARCIAL — lacunas explícitas;"role; path gate"
+V6-093;Secret scanning básico e análise ampliada conforme risco;PARCIAL — lacunas explícitas;"GitGate regex; SAST/dependency scan pending"
+V6-094;Correção de PR por comando ou status, prioridade absoluta;ESPECIFICADO MAS PENDENTE;correction intake/queue pending
+V6-095;Resultado estruturado de review validado pelo Engine;ESPECIFICADO MAS PENDENTE;review schema/gate pending
+V6-096;"Git determinístico; Integrador exceções e documentação";PARCIAL — lacunas explícitas;"worktree, diff, tests; integration/publication pending"
+V6-097;Branches adaptativas para mono/multirepo;PARCIAL — lacunas explícitas;"track branches; final adaptive integration pending"
+V6-098;Commits atômicos e convenção do projeto;PARCIAL — lacunas explícitas;"roles; actual commit by agent; enforcement pending"
+V6-099;Conflitos simples automáticos e semânticos por IA;ESPECIFICADO MAS PENDENTE;integration conflict resolver pending
+V6-100;"Git Safety Gate antes de commit/push; não tocar .gitignore";PARCIAL — lacunas explícitas;"post-commit diff gate; precommit/push gate pending"
+V6-101;Uma PR por repo/ciclo, reutilizar na correção;ESPECIFICADO MAS PENDENTE;"observer reads registered PR; creation/update pending"
+V6-102;Ordem merge conforme dependências, merge humano;ESPECIFICADO MAS PENDENTE;delivery coordinator pending
+V6-103;Descrição PR com critérios, testes, riscos, ordem;ESPECIFICADO MAS PENDENTE;"template pending; publication pending"
+V6-104;Documentação permanente proporcional ao impacto;IMPLEMENTADO NO ARQUIVO;"Integrator role; automation pending"
+V6-105;Registro operacional separado dos repos;TESTADO OFFLINE (recorte);"project directory; SQLite; evidence"
+V6-106;Publicar somente SHAs finais aprovados;ESPECIFICADO MAS PENDENTE;publication blocked in dev.1
+V6-107;GitHub único provedor Git remoto;PARCIAL — lacunas explícitas;gh API observer only
+V6-108;Acionar Integrador IA conforme risco/complexidade;ESPECIFICADO MAS PENDENTE;dispatcher pending
+V6-109;Observer agendamento SO e manual;PARCIAL — lacunas explícitas;"Register-Observer.ps1; Windows untested"
+V6-110;Observer a cada hora;PARCIAL — lacunas explícitas;"config; script schedule"
+V6-111;Confirmar merge GitHub e branch remota, squash/rebase;PARCIAL — lacunas explícitas;"GitHub reported merge; remote confirmation pending"
+V6-112;Preservar tudo até todas PRs obrigatórias mergeadas;PARCIAL — lacunas explícitas;"no deletion; coordinated delivery pending"
+V6-113;Arquivar por projeto/ano/mês/Issue, índice;ESPECIFICADO MAS PENDENTE;archive transaction pending
+V6-114;Notas com caminhos estáveis, independentes de arquivo operacional;TESTADO OFFLINE (recorte);"Export stable names; UI binding pending"
+V6-115;Matriz de limpeza de recursos próprios pós merge;ESPECIFICADO MAS PENDENTE;no destructive cleanup in dev.1
+V6-116;"Remoção branch local após merge; remota opcional desabilitada";ESPECIFICADO MAS PENDENTE;no delete implemented
+V6-117;Cleanup Safety Gate obrigatório;ESPECIFICADO MAS PENDENTE;destructive cleanup intentionally unavailable
+V6-118;Órfãos só remover com propriedade e segurança comprovadas;ESPECIFICADO MAS PENDENTE;reconciliation and cleanup pending
+V6-119;PR fechada sem merge: preservar e registrar;PARCIAL — lacunas explícitas;observer classification only
+V6-120;Retenção diferenciada de logs e evidências;ESPECIFICADO MAS PENDENTE;retention policy not enforced
+V6-121;Limpeza idempotente com checkpoints;ESPECIFICADO MAS PENDENTE;cleanup pending
+V6-122;LF Maintenance, diagnóstico e backup preventivo;PARCIAL — lacunas explícitas;"doctor; SQLite backup; periodic maintenance pending"
+V6-123;Workspace administrativo e um operacional por projeto;ESPECIFICADO MAS PENDENTE;"blueprint/manual; UI actual pending"
+V6-124;Partitura oficial reutilizável, personalizar onboarding;ESPECIFICADO MAS PENDENTE;blueprint not native format
+V6-125;Treze estações visíveis, IA e automação;PARCIAL — lacunas explícitas;"canvas blueprint/manual; actual UI pending"
+V6-126;"Engine controla worktrees; Andares representam se suportado";PARCIAL — lacunas explícitas;"local worktrees; floor binding pending"
+V6-127;Térreo linha de produção, Andares por ambiente;ESPECIFICADO MAS PENDENTE;canvas blueprint/manual
+V6-128;Renovar sessões preservando identidade visual;ESPECIFICADO MAS PENDENTE;Maestri real help/binding pending
+V6-129;"Priorizar conexões nativas Maestri para comunicação; Engine estado";PARCIAL — lacunas explícitas;"roles; blueprint; ask planning only"
+V6-130;Portal isolado por Issue em estação visual fixa;ESPECIFICADO MAS PENDENTE;actual portal reset pending
+V6-131;Fichários conectados por responsabilidade;PARCIAL — lacunas explícitas;"manual/blueprint; UI pending"
+V6-132;Onboarding CLIs, contas, modelos, presets, fallback assinatura;ESPECIFICADO MAS PENDENTE;actual auth/session integration pending
+V6-133;Iniciar por linguagem natural ou CLI;PARCIAL — lacunas explícitas;"Maestro role; run planning only"
+V6-134;Notificações seletivas: bloqueios, PRs, lote;ESPECIFICADO MAS PENDENTE;notification adapter pending
+V6-135;"Automatizar onboarding até limite Maestri; tutorial manual";PARCIAL — lacunas explícitas;"installer/onboard/probe; native automation pending"
+V6-136;Benchmark cinco dimensões;PARCIAL — lacunas explícitas;"timestamps/tests; other dimensions pending"
+V6-137;Granularidade comando, tentativa, agente, Issue, lote, projeto, fábrica, provedor;PARCIAL — lacunas explícitas;"jobs and tests; aggregations pending"
+V6-138;"Consumo observável assinaturas; não converter artificialmente API";PARCIAL — lacunas explícitas;"N/D; provider telemetry pending"
+V6-139;Rateio mensal opcional, claramente estimado;ESPECIFICADO MAS PENDENTE;financial model pending
+V6-140;Comparar qualidade, velocidade, autonomia e consumo por complexidade;ESPECIFICADO MAS PENDENTE;provider comparison pending
+V6-141;Recomendar modelo com aprovação de alteração permanente;ESPECIFICADO MAS PENDENTE;analytics pending
+V6-142;Gargalos, espera, paralelismo e caminho crítico;ESPECIFICADO MAS PENDENTE;critical path measurement pending
+V6-143;Indicadores obrigatórios de qualidade;PARCIAL — lacunas explícitas;"test results; aggregation pending"
+V6-144;"Autonomia e causa de intervenção; merge humano separado";ESPECIFICADO MAS PENDENTE;intervention capture pending
+V6-145;Erros estruturados: causa, hipótese, evidência, recuperação;PARCIAL — lacunas explícitas;"events/reason; full taxonomy pending"
+V6-146;Catálogo de falhas e recuperação segura;PARCIAL — lacunas explícitas;"manual troubleshooting; automatic recipes pending"
+V6-147;Relatórios especializados e painel executivo;PARCIAL — lacunas explícitas;"LF-STATUS and LF-BENCHMARK; others pending"
+V6-148;Relatório final de lote obrigatório;ESPECIFICADO MAS PENDENTE;"run stops after planning; batch report pending"
+V6-149;Propostas de melhoria com aprovação humana;IMPLEMENTADO NO ARQUIVO;policy and role, workflow pending
+V6-150;Benchmark histórico por versão/projeto/modelo/perfil;ESPECIFICADO MAS PENDENTE;analytics pending
+V6-151;Origem das métricas MEASURED/PROVIDER_REPORTED/DERIVED/ESTIMATED/AGENT_REPORTED/UNAVAILABLE;PARCIAL — lacunas explícitas;"MEASURED/DERIVED/N/D; rest pending"
+V6-152;Repositório único e versionado com código, skills, docs, instalador, testes;IMPLEMENTADO NO ARQUIVO;source package, user Git init pending
+V6-153;Instalação global multiversão e vínculo projeto;PARCIAL — lacunas explícitas;"installer/launcher; Windows untested"
+V6-154;"Instalação limpa sem migração; preservar V5";IMPLEMENTADO NO ARQUIVO;"separate home; no migration"
+V6-155;Refatorar skills existentes, preservar referências;PARCIAL — lacunas explícitas;"active roles/skills; V5 archived; deeper audit pending"
+V6-156;Schemas versionados, validação, migrações de compatibilidade;PARCIAL — lacunas explícitas;"3 schema files, semantic validator; migrations pending"
+V6-157;Implementação integral em único ciclo, validação final;ESPECIFICADO MAS PENDENTE;escopo integral não atingido nesta entrega
+V6-158;Testes automatizados da fábrica e integração real Maestri;PARCIAL — lacunas explícitas;"offline suite; Maestri not tested"
+V6-159;Piloto diretamente Intranet, sem Lab separado;ESPECIFICADO MAS PENDENTE;pilot blocked by local access/security
+V6-160;DoD exige implementação, offline, integração e piloto real;ESPECIFICADO MAS PENDENTE;not satisfied
+V6-161;Rastreabilidade decisão/código/teste/evidência/status;PARCIAL — lacunas explícitas;"matrix; evidence links limited to current tests"
+V6-162;Pacote completo e distribuições especializadas, sem Lab após decisão 159;PARCIAL — lacunas explícitas;"source/Windows/docs; native Partitura pending"
+V6-163;Instalador preflight, diagnóstico, atualização/desinstalação segura;PARCIAL — lacunas explícitas;"PowerShell scripts; update/Windows validation pending"
+V6-164;Cinco volumes Markdown e PDF navegável;IMPLEMENTADO NO ARQUIVO;"docs; review PDF output"
+V6-165;SemVer, releases, changelog, migração e rollback;PARCIAL — lacunas explícitas;"versioned launcher; migration/rollback workflow pending"
+V6-166;Backup estruturado e exportação por projeto, sem segredos em claro;PARCIAL — lacunas explícitas;"SQLite backup; full project export pending"
+V6-167;Testes de segurança e falhas provocadas;PARCIAL — lacunas explícitas;"offline tests; remaining failure modes pending"
+V6-168;Autodesenvolvimento em repo/worktree isolada e release humana;ESPECIFICADO MAS PENDENTE;"policy; self-hosting pending"
+V6-169;Escopo integral V6 sem MVP;ESPECIFICADO MAS PENDENTE;"not achieved; approved target preserved"
+V6-170;Processo de implementação aprovado;PARCIAL — lacunas explícitas;"audit and offline slice; real integration pending"

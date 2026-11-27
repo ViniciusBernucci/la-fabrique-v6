@@ -1,0 +1,16 @@
+Usage:
+  maestri role list                                    (Maestro only) List role presets, grouped by current workspace vs global
+  maestri role show "Name"                             (Maestro only) Print a role's full prompt
+  maestri role create "Name" "Prompt" [--scope current|global]
+                                                       (Maestro only) Add a role preset; scoped to this workspace by default, --scope global for reusable roles
+  maestri role write "Name" "prompt"                   (Maestro only) Replace a role's full prompt
+  maestri role edit "Name" "old" "new" [--scope current|global]
+                                                       (Maestro only) Replace a substring within a role's prompt; --scope (alone or combined) rescopes it
+  maestri role assign "Recruit" "Role"                 (Maestro only) Reassign a recruit's role (or --none to clear)
+  maestri role delete "Name" [--force]                 (Maestro only) Delete a role; --force also unassigns it from any terminals still using it
+
+Maestro Mode only. A role is a reusable prompt prepended to a teammate's
+instructions. Roles belong to this workspace unless created with
+--scope global, which makes them reusable everywhere.
+`delete` refuses to run while terminals still use the role, unless you
+pass --force, which unassigns it from them first.

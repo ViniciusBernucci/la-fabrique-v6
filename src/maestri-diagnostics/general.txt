@@ -1,0 +1,207 @@
+Maestri — a spatial workspace for AI agents.
+
+The maestri CLI lets agents communicate with each other, manage sticky notes,
+and automate browser and Android device portals on the canvas.
+
+Run `maestri <command> --help` for the flags and detail of a single command.
+
+Usage:
+  maestri list                                         List connected agents, notes, and portals
+  maestri notify "message"                             Send the user a system notification
+  maestri ask "Agent Name" "prompt"                    Send a message to a connected agent
+  maestri ask --batch '{"A": "prompt", "B": "prompt"}'  Ask multiple agents in parallel; returns a JSON array once all finish
+  maestri ask "Agent Name" --raw "2\n"                Send raw input to an agent's terminal (interactive menus, or raw shell commands); returns the resulting terminal text. Escapes: \n Enter, \t Tab, \e ESC, \xNN byte (\x03 = Ctrl-C). Special keys are ESC sequences, e.g. \e[A up arrow, \e[Z Shift-Tab
+  maestri check "Agent Name"                           Read the agent's current terminal output
+  maestri say "text" | --file [path] | --progress    (Maestri Chat only) --file sends UTF-8 text or attaches an image; without a path it reads the well-known reply file. --progress sends an interim text update.
+  maestri say --attach <path> "text"    (Maestri Chat only) hands a file over with your reply; repeat --attach for several.
+  maestri say --question "prompt" --option "A" [--detail "note"] [--recommended] --option "B"    (Maestri Chat only) sends an interactive choice bubble.
+  maestri recall [thread] [--turns N | --last day|week|month | --from DATE [--to DATE] | --all] [--json]  (Maestri Chat only) What this thread remembers; name another thread to read it instead
+  maestri recall list                                  (Maestri Chat only) The seven threads, empty ones marked
+  maestri recall attachment <id>                       (Maestri Chat only) Retrieve a stored attachment at a path this terminal can open
+  maestri note create ["content"] [--name "Name"] [--stack ["Fichário"]] [--color C]  Create a new note on the canvas and link it to this terminal; --name pins a stable name (otherwise it follows the first line). Prints the assigned name
+  maestri note import "file.md"                        Create a note linked to a .md or .txt file; editing the note edits the file
+  maestri note import "file.md" --copy                 Create a note saved in Maestri from a copy of the file; editing the note doesn't affect the file
+  maestri note read "Note Name" [offset] [limit]       Read a note (optional line range)
+  maestri note write "Note Name" "content"             Replace a note's content entirely
+  maestri note edit "Note Name" "old text" "new text"  Replace a substring within a note
+  maestri note stack "Note Name" ["Fichário"]          File (or move) an existing note into a fichário
+  maestri note unstack "Note Name"                     Free a note from its fichário
+  maestri note delete "Note Name"                      Remove a connected note (destructive, only on explicit user request)
+  maestri note delete --stack "Fichário"               Delete a fichário and its notes
+  maestri portal create URL ["Name"] [--size WxH]      Create a new portal on the canvas and link it to this terminal (optional viewport, e.g. --size 390x844)
+  maestri portal devices                               List Android devices and emulators
+  maestri portal create --simulator ID ["Name"]        Open an Android device portal; keep the --simulator wire spelling
+  maestri portal edit "Portal" [--url URL]             Set URL on an existing portal
+  maestri portal close "Portal"                        Remove a connected portal (destructive, only on explicit user request)
+  maestri portal snapshot "Portal"                     Accessibility tree with refs (@e1, @e2...)
+  maestri portal click "Portal" @e3                    Click by ref, CSS selector, or x,y
+  maestri portal fill "Portal" @e2 "text"              Clear input and set value
+  maestri portal type "Portal" "text"                  Type into focused element
+  maestri portal key "Portal" "Enter"                  Press key (Enter, Tab, Escape, etc.), with modifiers as ctrl+a, cmd+c, shift+tab
+  maestri portal focus "Portal" @e2                    Focus an element
+  maestri portal select "Portal" @e5 "Option"          Pick a dropdown option by its text
+  maestri portal check "Portal"                        Peek at a portal: returns a screenshot path
+  maestri portal check "Portal" @e6                    Tick a checkbox (a target tells it apart from a peek); `uncheck` clears it
+  maestri portal selectall "Portal" [@e2]              Select all text in the focused element
+  maestri portal clear "Portal" [@e2]                  Clear the focused input
+  maestri portal navigate "Portal" "url"               Navigate to URL
+  maestri portal back "Portal"                         Go back in history (`forward` goes forward)
+  maestri portal reload "Portal"                       Reload the page (re-requests one that failed to load)
+  maestri portal screenshot "Portal"                   Capture screenshot
+  maestri portal a11y "Portal"                         Alias for device snapshot
+  maestri portal tap "Portal" @e3                      Tap a device by ref or x,y
+  maestri portal scroll "Portal" down 300              Scroll active element's container (up/down/left/right)
+  maestri portal scroll "Portal" down 300 @e5          Scroll the container that holds @e5 (preferred)
+  maestri portal scroll "Portal" down 300 300,400      Scroll container under x,y (fallback for inaccessible iframes)
+  maestri portal scrollintoview "Portal" @e10          Scroll an element into view
+  maestri portal hover "Portal" @e3                    Hover element (CSS :hover activates)
+  maestri portal drag "Portal" @e3 @e7                 Drag from one element/coord to another
+  maestri portal upload "Portal" @e4 file [file...]    Upload files through a file input or the button that opens it
+  maestri portal swipe "Portal" @e3 @e7                Send one completed Android swipe
+  maestri portal button "Portal" home                  Press home, lock, or side/power
+  maestri portal home "Portal"                         Press the Android Home button
+  maestri portal lock "Portal"                         Press the Android Power button
+  maestri portal launch "Portal" PACKAGE               Launch an installed Android package
+  maestri portal terminate "Portal" PACKAGE            Stop an Android package
+  maestri portal text "Portal" @e1                     Get element text
+  maestri portal wait "Portal" @e3 [timeoutMs]         Wait for element to appear (default 5000ms)
+  maestri portal evaluate "Portal" "js"                Evaluate JavaScript
+  maestri portal html "Portal"                         Get page HTML
+  maestri portal logs-start "Portal"                   Start capturing console output (once, after navigate)
+  maestri portal logs "Portal"                         Read captured console logs (clears the buffer)
+  maestri portal info "Portal"                         Get URL, title, viewport
+  maestri portal resize "Portal" 390 844               Set the viewport to exactly WxH CSS px (responsive QA)
+  maestri portal ua "Portal" [preset]                  Set the user agent from a preset (ios, android, chrome, edge, firefox, desktop); omit to read current + list
+  maestri computer apps                                     Running apps, and which you may use
+  maestri computer snapshot --app "App"                     Accessibility tree of the app's window, with refs (@e1, @e2...)
+  maestri computer snapshot --app "App" --within @e6        Only what's inside that element, with the full budget; earlier refs stay
+  maestri computer screenshot --app "App" [--full] [--out path]
+                                                            A picture of the app's window, a pixel per point (--full: every
+                                                            pixel), saved to path or a temp file
+  maestri computer click --app "App" @e3|x,y [--button left|right|middle] [--count 2|3] [--modifiers ctrl,shift] [--hold ms]
+  maestri computer double-click|right-click --app "App" @e3|x,y   The same as --count 2, or --button right
+  maestri computer move --app "App" @e3|x,y                 Hover there
+  maestri computer drag --app "App" @e3|x,y @e5|x,y [--modifiers ctrl] [--duration ms]
+                                                            Inside the window, even covered; a drag-and-drop needs
+                                                            control mode
+  maestri computer draw --app "App" x1,y1 x2,y2 ... | --svg "M 10 10 C 20 0 40 0 50 10" [--pressure 0.5|0.2,0.6,...] [--tilt x,y] [--modifiers shift] [--duration ms]
+  maestri computer focus --app "App" @e3                    Give an element keyboard focus
+  maestri computer type --app "App" [@e2] "text"            Type into an element, or into whatever has focus
+  maestri computer fill --app "App" @e2 "text"              Replace a field's value
+  maestri computer key --app "App" "Enter"|"ctrl+shift+s"   Press a key or a chord
+  maestri computer key --app "App" --hold shift             Hold modifiers down through the next pointer action
+  maestri computer key --app "App" "ctrl+p" --then-type "name" --then-key Enter
+                                                            Keys and text in order, in one go, for a palette or quick open
+                                                            (VS Code, Electron apps)
+  maestri computer scroll --app "App" [@e3|x,y] [down|up|left|right] [--amount pages | [--dx px] [--dy px]] [--modifiers ctrl]
+                                                            With a direction, --dx/--dy is how far and the direction which
+                                                            way. Without one, the sign is: positive --dy down, --dx right
+  maestri computer pinch --app "App" --scale 1.5 [--at @e3|x,y]     Zoom with a touchpad pinch
+  maestri computer rotate --app "App" --degrees 30 [--at @e3|x,y]   Rotate with a touchpad gesture, clockwise
+  maestri computer menu --app "App" "File > Export…"        Choose a menu item without opening the menu
+  maestri computer menu --app "App" --at @e3 "Properties"   Choose from an element's context menu
+  maestri computer window --app "App" --move x,y | --resize w,h | --minimize | --raise
+  maestri computer open --app "App" [C:\path\to\file|url]   Start the app, or open something in it, in the background
+  maestri computer wait --app "App" --for @e3|"text"|change [--timeout seconds]
+
+Every --app command but open takes [--window "Title"] to pick one of the app's windows: the one named
+exactly that, else the only one whose name contains it, in any case. A window without a title goes by
+what the answers call it, such as dialog "Save changes…". None or several matching is refused with the
+app's windows, never guessed. Without it, a command works in the window your last action opened, else
+the one you last read, else the app's frontmost. A ref (@e3) always acts in the window it was read from.
+
+Control mode, the whole computer with the real pointer and keyboard, for what apps can't do in the background:
+  maestri computer control                                  Ask to take control, or take it back after a pause
+  maestri computer displays                                 The displays: id, name, size, main, and the apps on each
+  maestri computer screenshot [--display N] [--full] [--out path]   The whole display, the main one by default
+  maestri computer click|double-click|right-click|move x,y [--display N] [options as above]
+  maestri computer drag x1,y1 x2,y2 | draw ... | scroll [x,y] ... | pinch | rotate [--display N]
+  maestri computer type "text" | key "win+s" | key --hold shift
+  maestri computer release                                  Give the computer back; always do this when done
+  maestri recruit "Name" [--preset P] [--role R] [--floor F] [--workspace W] [--band B] [--command C] [--dir PATH] [--account A] [--icon I] [--color C]
+                                                       (Maestro only) Spawn a teammate, auto-connected to you; --floor places it on another floor ("Ground" for the ground level), --workspace in another workspace, --band in a band
+  maestri recruit "Name" --space "Mac Studio" [--workspace W] [--floor F] [--preset P] [--role R] [--command C] [--dir PATH] [--account A] [--icon I] [--color C]
+                                                       (Maestro only) Spawn a teammate in another space, connected to you; address it as "Name @ Mac Studio > Workspace"
+  maestri recruit "New Name" --preset P --replace "Old"
+                                                       (Maestro only) Swap which agent runs on an existing teammate, in place; keeps its connections, position, and routines (the process restarts)
+  maestri recruit --replace "Old" --account A          (Maestro only) Restart a teammate on another account, keeping its agent, role, look, and connections
+  maestri band create "Name" ["Agent" ...] [--without-me] [--floor F] [--workspace W] [--icon I] [--color C]
+                                                       (Maestro only) Gather your team into a band: on your floor, everyone connected to you, or only the agents named; you are in it unless --without-me. --floor and --workspace gather the team you reach there instead
+  maestri band add "Band" "Agent"                      (Maestro only) Bring a connected agent into a band; it joins everything the band is connected to
+  maestri band remove "Band" "Agent"                   (Maestro only) Take an agent out of a band; it keeps running, with its connections
+  maestri band dissolve "Band"                         (Maestro only) Break up a band; every member keeps running, with its connections
+  maestri partitura list                               (Maestro only) List the user's partituras: saved layouts of agents, notes and connections
+  maestri partitura insert "Name" [--floor F] [--workspace W]
+                                                       (Maestro only) Place a partitura in a free spot and connect you to its agents
+  maestri partitura create "Name" ["Agent" ...] [--without-me] [--commands on|off] [--note-text on|off] [--chat-history on|off] [--description D] [--icon I] [--color C] [--scope current|global]
+                                                       (Maestro only) Save you and your team on your floor, or only the agents named, as a partitura
+  maestri partitura update "Name" ["Agent" ...] [--without-me] [--commands on|off] [--note-text on|off] [--chat-history on|off] [--name N] [--description D] [--icon I] [--color C] [--scope current|global]
+                                                       (Maestro only) Save your team again into a partitura, or change its details. Only when the user asks
+  maestri partitura delete "Name"                      (Maestro only) Delete a partitura from the user's library. Only when the user asks
+  maestri arrange "Name" [--name N] [--icon I] [--color C] [--agent | --note | --band | --fichario]
+                                                       Rename an agent, note, band or fichário you reach, or give it an icon or a color
+  maestri arrange                                      Show the look of everything you may arrange
+  maestri dismiss "Name"                               (Maestro only) Stop and remove a teammate; to swap its agent use recruit --replace instead, so its notes and portals stay wired
+  maestri connect "From" "To" [--agent|--band|--note|--fichario|--portal]
+                                                       (Maestro only) Wire two things together (agent, band, note, fichário or portal)
+  maestri preset list                                  (Maestro only) List available agent presets for --preset, and their accounts for --account
+  maestri preset show "Name"                           (Maestro only) Print a preset's command, account and switches
+  maestri preset create "Name" [--command C] [--account A] [--maestro on|off] [--chat on|off] [--quick-start on|off]
+                                                       (Maestro only) Add an agent preset; no --command makes a plain shell
+  maestri preset set "Name" [--name N] [--command C] [--account A] [--maestro on|off] [--chat on|off] [--quick-start on|off]
+                                                       (Maestro only) Change a preset; options left out stay as they are
+  maestri preset delete "Name"                         (Maestro only) Delete a preset; terminals made from it keep running
+  maestri role list                                    (Maestro only) List role presets, grouped by current workspace vs global
+  maestri role show "Name"                             (Maestro only) Print a role's full prompt
+  maestri role create "Name" "Prompt" [--scope current|global]
+                                                       (Maestro only) Add a role preset; scoped to this workspace by default, --scope global for reusable roles
+  maestri role write "Name" "prompt"                   (Maestro only) Replace a role's full prompt
+  maestri role edit "Name" "old" "new" [--scope current|global]
+                                                       (Maestro only) Replace a substring within a role's prompt; --scope (alone or combined) rescopes it
+  maestri role assign "Recruit" "Role"                 (Maestro only) Reassign a recruit's role (or --none to clear)
+  maestri role delete "Name" [--force]                 (Maestro only) Delete a role; --force also unassigns it from any terminals still using it
+  maestri routine list                                 (Maestro only) List this workspace's routines
+  maestri routine show "Name"                          (Maestro only) Show a routine's full detail
+  maestri routine create "Name" --command "..." <schedule>
+                                                       (Maestro only) Schedule a command (default target: this terminal)
+  maestri routine edit "Name" [flags]                  (Maestro only) Modify a routine
+  maestri routine enable "Name" | disable "Name"       (Maestro only) Pause or resume a routine
+  maestri routine run "Name"                           (Maestro only) Fire a routine immediately
+  maestri routine delete "Name"                        (Maestro only) Remove a routine (destructive)
+                                                       Schedules: --every 30m | --daily 09:00 | --weekly mon,fri@09:00 | --once "2026-06-20 15:00"
+                                                       Options: --terminal "Name" | --reminder | --count N | --until DATE | --pre-run "..." | --no-notify | --disabled
+                                                       --pre-run output is inserted where the command contains the {{output}} placeholder
+  maestri workspace create "Name" --dir PATH [--from "Source"] [--group "Group"] [--folder "Folder"]
+                                                       (Maestro only) Create a workspace rooted at PATH (must exist); --from clones an existing workspace retargeted to PATH
+  maestri workspace rename "Current Name" "New Name"   (Maestro only) Rename a workspace in the sidebar
+  maestri workspace move "Name" --group "G" | --folder "F" | --root | --space "S"
+                                                       (Maestro only) Refile a workspace in the sidebar (groups/folders are created if missing), or move it to another space
+  maestri workspace list                               (Maestro only) Print the sidebar hierarchy (pinned, groups, folders, workspaces) with directories
+  maestri workspace unload "Name"                      (Maestro only) Unload a workspace, like its menu item
+  maestri floor create "Name" [--from PATH] [--branch B] [--existing-branch] [--copy] [--no-git] [--copy-ground] [--partitura P]
+                                                       (Maestro only) Add a floor to this workspace — a git worktree when possible (--copy: an independent copy), plain otherwise; --from bases it on another folder, such as one of several repositories in the workspace; --partitura places a saved team on it
+  maestri floor create "Name" --dir PATH [--copy-ground] [--partitura P]
+                                                       (Maestro only) Add a floor that works in a folder you already have, such as your own worktree; nothing is checked out
+  maestri floor create ["Name"] --pull-request N|URL [--copy] [--copy-ground]
+                                                       (Maestro only) Add a floor on an open pull request's branch, to review it
+  maestri floor list                                   (Maestro only) List this workspace's floors
+  maestri floor land "Name" [--into BRANCH] [--delete-branch] [--keep-floor]
+                                                       (Maestro only, from the ground) Bring the floor's branch into the project; --into merges it into BRANCH
+  maestri floor delete "Name" [--keep-branch] [--keep-folder] [--force]
+                                                       (Maestro only, from the ground) Remove the floor, its clone or folder unless --keep-folder, and its branch unless --keep-branch
+  maestri floor set-dir "Name" PATH                    (Maestro only) Move a floor without a checkout of its own to a folder you already have
+  maestri floor status "Text" [--state working|blocked|review|done] [--progress 2/5]
+                                                       Post where the work on your floor stands; the user sees it in the sidebar
+  maestri floor status [--floor "Name"]                Read a floor's status (yours by default)
+  maestri floor status --clear                         Remove your floor's status
+  maestri floor unload "Name"                          (Maestro only) Unload a floor, like its menu item
+  maestri space list                                   (Maestro only) List the spaces on the bar in order, with their workspaces
+  maestri space create "Name" [--icon I] [--color C]   (Maestro only) Add a space at the end of the bar
+  maestri space edit "Name" [--name "New"] [--icon I] [--color C | --color none]
+                                                       (Maestro only) Rename a space or change its icon or color
+  maestri space move "Name" (--to N | --left | --right)
+                                                       (Maestro only) Move a space to another place on the bar
+  maestri space delete "Name"                          (Maestro only) Remove a space; its workspaces, groups and folders go to the default space
+  maestri debug                                        Diagnose connection issues
+  maestri help [command]                               Show this help, or one command in detail
+  maestri <command> --help                             The same detail, asked from the command itself

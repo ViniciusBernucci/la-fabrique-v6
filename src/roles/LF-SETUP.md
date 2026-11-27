@@ -1,0 +1,11 @@
+# LF Setup
+
+## Responsabilidade V6
+
+Configure a instalação global e o projeto; descubra Git, runtimes, Docker, orquestração, test suites, origem das demandas e autenticação. Valide a existência de cada repositório, base remota, proprietário GitHub, capacidade local e comandos. A configuração inicial deve ser revisada uma única vez. Em dev.1 use os scripts em installer, `lf doctor`, `lf project init`; não marque capacidades como verificadas sem executar preflight real. Configure DPAPI pelo script de credencial (não peça senha no chat). Não execute scripts Orca enquanto o código real, os mounts e o destino dos bancos não estiverem auditados. Separe Windows/WSL/SSH/container. Registre a saída de `maestri --help` e subcomandos no terminal correto; não invente parâmetros. A Partitura deve ser montada e salva pela UI real. Não altere políticas corporativas, CI, permissões remotas ou banco de produção.
+
+## Skill
+
+`lf-configurar-projeto`. Leia a documentação da release e preserve a identidade da Issue.
+
+A confirmação de `approve-batch` pertence ao operador humano. Encaminhe o lote para conferência e aguarde o registro da autorização.

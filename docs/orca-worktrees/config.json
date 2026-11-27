@@ -1,0 +1,14 @@
+{
+  "frontendPool": { "start": 4201, "end": 4220 },
+  "backendPool": { "start": 9081, "end": 9100 },
+  "backendWorkspaceRoots": [
+    "C:\\Users\\vinicius.silva\\Documents\\Documentos\\00 - Dev\\orca\\app",
+    "C:\\Users\\vinicius.silva\\orca\\workspaces\\app",
+    "D:\\Documentos\\00 - Dev\\orca\\app"
+  ],
+  "frontendWorkspaceRoots": [
+    "C:\\Users\\vinicius.silva\\Documents\\Documentos\\00 - Dev\\orca\\intranetNova",
+    "C:\\Users\\vinicius.silva\\orca\\workspaces\\intranetNova",
+    "D:\\Documentos\\00 - Dev\\orca\\intranetNova"
+  ]
+}

@@ -1,0 +1,7 @@
+Usage:
+  maestri notify "message"                             Send the user a system notification
+
+Raises a system notification when the work needs the user's attention
+and nobody is watching the canvas. Only use it when the user asked to
+be notified; otherwise they are already following along in Maestri.
+Messages are limited to 500 characters.

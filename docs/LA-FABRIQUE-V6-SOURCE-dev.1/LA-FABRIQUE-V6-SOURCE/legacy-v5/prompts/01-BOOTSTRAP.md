@@ -1,0 +1,2 @@
+# LF — 01 Bootstrap
+@Maestro: utilize a habilidade de gerenciar equipe do Maestri. Verifique o workspace, diretório Git, `maestri --help`, agentes, conexões, Fichários e as 11 skills ativas. Confira que estão disponíveis os scripts `clickup_maestri_intake.py`, `lf_maestro_ack.py`, `lf_note_registry.py`, `lf_telemetry.py` e `lf_exec.py`. Faça verificações em modo leitura, sem abrir PR ou iniciar código. Leia `notes/01-POLITICA.md`. Informe o que está pronto, o que precisa configurar e quais rotinas devem ficar pausadas até o teste. Não altere estados externos.

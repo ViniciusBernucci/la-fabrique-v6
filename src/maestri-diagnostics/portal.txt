@@ -1,0 +1,54 @@
+Usage:
+  maestri portal create URL ["Name"] [--size WxH]      Create a new portal on the canvas and link it to this terminal (optional viewport, e.g. --size 390x844)
+  maestri portal devices                               List Android devices and emulators
+  maestri portal create --simulator ID ["Name"]        Open an Android device portal; keep the --simulator wire spelling
+  maestri portal edit "Portal" [--url URL]             Set URL on an existing portal
+  maestri portal close "Portal"                        Remove a connected portal (destructive, only on explicit user request)
+  maestri portal snapshot "Portal"                     Accessibility tree with refs (@e1, @e2...)
+  maestri portal click "Portal" @e3                    Click by ref, CSS selector, or x,y
+  maestri portal fill "Portal" @e2 "text"              Clear input and set value
+  maestri portal type "Portal" "text"                  Type into focused element
+  maestri portal key "Portal" "Enter"                  Press key (Enter, Tab, Escape, etc.), with modifiers as ctrl+a, cmd+c, shift+tab
+  maestri portal focus "Portal" @e2                    Focus an element
+  maestri portal select "Portal" @e5 "Option"          Pick a dropdown option by its text
+  maestri portal check "Portal"                        Peek at a portal: returns a screenshot path
+  maestri portal check "Portal" @e6                    Tick a checkbox (a target tells it apart from a peek); `uncheck` clears it
+  maestri portal selectall "Portal" [@e2]              Select all text in the focused element
+  maestri portal clear "Portal" [@e2]                  Clear the focused input
+  maestri portal navigate "Portal" "url"               Navigate to URL
+  maestri portal back "Portal"                         Go back in history (`forward` goes forward)
+  maestri portal reload "Portal"                       Reload the page (re-requests one that failed to load)
+  maestri portal screenshot "Portal"                   Capture screenshot
+  maestri portal a11y "Portal"                         Alias for device snapshot
+  maestri portal tap "Portal" @e3                      Tap a device by ref or x,y
+  maestri portal scroll "Portal" down 300              Scroll active element's container (up/down/left/right)
+  maestri portal scroll "Portal" down 300 @e5          Scroll the container that holds @e5 (preferred)
+  maestri portal scroll "Portal" down 300 300,400      Scroll container under x,y (fallback for inaccessible iframes)
+  maestri portal scrollintoview "Portal" @e10          Scroll an element into view
+  maestri portal hover "Portal" @e3                    Hover element (CSS :hover activates)
+  maestri portal drag "Portal" @e3 @e7                 Drag from one element/coord to another
+  maestri portal upload "Portal" @e4 file [file...]    Upload files through a file input or the button that opens it
+  maestri portal swipe "Portal" @e3 @e7                Send one completed Android swipe
+  maestri portal button "Portal" home                  Press home, lock, or side/power
+  maestri portal home "Portal"                         Press the Android Home button
+  maestri portal lock "Portal"                         Press the Android Power button
+  maestri portal launch "Portal" PACKAGE               Launch an installed Android package
+  maestri portal terminate "Portal" PACKAGE            Stop an Android package
+  maestri portal text "Portal" @e1                     Get element text
+  maestri portal wait "Portal" @e3 [timeoutMs]         Wait for element to appear (default 5000ms)
+  maestri portal evaluate "Portal" "js"                Evaluate JavaScript
+  maestri portal html "Portal"                         Get page HTML
+  maestri portal logs-start "Portal"                   Start capturing console output (once, after navigate)
+  maestri portal logs "Portal"                         Read captured console logs (clears the buffer)
+  maestri portal info "Portal"                         Get URL, title, viewport
+  maestri portal resize "Portal" 390 844               Set the viewport to exactly WxH CSS px (responsive QA)
+  maestri portal ua "Portal" [preset]                  Set the user agent from a preset (ios, android, chrome, edge, firefox, desktop); omit to read current + list
+
+Start with `snapshot` to get element refs (@e1, @e2...). Refs stay valid
+only until the page changes, so snapshot again after navigating or after
+a click that re-renders. Every verb takes the portal name exactly as
+`maestri list` prints it.
+Android device portals speak the same verbs in device pixels, using x,y
+coordinates instead of refs, plus tap, swipe, button, home, lock, launch,
+and terminate.
+`close` is destructive. Only run it when the user explicitly asks.

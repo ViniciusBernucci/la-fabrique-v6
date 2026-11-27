@@ -1,0 +1,2 @@
+# LF — 11 Benchmark
+@Maestro: use skill `lf-benchmark`. Rode `python scripts/lf_telemetry.py report` e leia `BENCHMARK-DA-FABRICA.md`, `metricas-execucoes.jsonl` e `custos-agentes.csv`. Analise duração, falhas, retentativas, testes, retrabalho, tokens medidos, custos API faturados vs estimados, assinatura rateada e valores desconhecidos. Não associe percentual do anel do Maestri a custo monetário real. Recomende experimentos controlados com amostra e riscos explícitos.

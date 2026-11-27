@@ -1,0 +1,9 @@
+{
+  "format":"LF blueprint v1 (não é formato de importação Maestri)",
+  "workspaces":{"administration":["LF Setup"],"operational":["LF Maestro","LF Engine","LF Intake","LF Tech Lead","LF Frontend","LF Backend","LF Review Frontend","LF Review Backend","LF Environment","LF Tests","LF Integrador","LF Git","LF Observer"]},
+  "binders":["01 — Inbox","02 — Planejamento","03 — Fila de execução","04 — Em desenvolvimento","05 — Testes e reviews","06 — Aguardando merge","07 — Entregas","08 — Bloqueadas","09 — Histórico","10 — Observabilidade","11 — Configuração"],
+  "native_agent_connections":[["LF Maestro","LF Tech Lead"],["LF Maestro","LF Integrador"],["LF Tech Lead","LF Frontend"],["LF Tech Lead","LF Backend"],["LF Frontend","LF Backend"],["LF Frontend","LF Review Frontend"],["LF Backend","LF Review Backend"],["LF Review Frontend","LF Integrador"],["LF Review Backend","LF Integrador"],["LF Integrador","LF Tech Lead"]],
+  "portal":{"connected_to":"LF Review Frontend","mode":"isolated per issue; verify real UI"},
+  "notes":{"directory":"projects/<project>/notes","name":"LF-ISSUE-<ID>.md","status":"LF-STATUS.md","benchmark":"LF-BENCHMARK.md"},
+  "authority":"SQLite LF Engine; native links for dialogue, not state transitions"
+}

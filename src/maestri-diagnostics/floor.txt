@@ -1,0 +1,38 @@
+Usage:
+  maestri floor create "Name" [--from PATH] [--branch B] [--existing-branch] [--copy] [--no-git] [--copy-ground] [--partitura P]
+                                                       (Maestro only) Add a floor to this workspace — a git worktree when possible (--copy: an independent copy), plain otherwise; --from bases it on another folder, such as one of several repositories in the workspace; --partitura places a saved team on it
+  maestri floor create "Name" --dir PATH [--copy-ground] [--partitura P]
+                                                       (Maestro only) Add a floor that works in a folder you already have, such as your own worktree; nothing is checked out
+  maestri floor create ["Name"] --pull-request N|URL [--copy] [--copy-ground]
+                                                       (Maestro only) Add a floor on an open pull request's branch, to review it
+  maestri floor list                                   (Maestro only) List this workspace's floors
+  maestri floor land "Name" [--into BRANCH] [--delete-branch] [--keep-floor]
+                                                       (Maestro only, from the ground) Bring the floor's branch into the project; --into merges it into BRANCH
+  maestri floor delete "Name" [--keep-branch] [--keep-folder] [--force]
+                                                       (Maestro only, from the ground) Remove the floor, its clone or folder unless --keep-folder, and its branch unless --keep-branch
+  maestri floor set-dir "Name" PATH                    (Maestro only) Move a floor without a checkout of its own to a folder you already have
+  maestri floor status "Text" [--state working|blocked|review|done] [--progress 2/5]
+                                                       Post where the work on your floor stands; the user sees it in the sidebar
+  maestri floor status [--floor "Name"]                Read a floor's status (yours by default)
+  maestri floor status --clear                         Remove your floor's status
+  maestri floor unload "Name"                          (Maestro only) Unload a floor, like its menu item
+
+`floor status` works from any terminal and posts for the floor that
+terminal is on ("Ground" for the ground level). Only the Maestro can
+post for another floor, with --floor "Name". Keep it to one short
+line, updated when the state changes: when you start, at a real
+milestone, when you are blocked on the user, and when the work is
+ready for review. --state defaults to working.
+
+The other floor commands are Maestro Mode only. A floor is a separate
+canvas inside this workspace, backed by a git worktree of the
+repository when the directory is one, so a teammate can work on a
+branch without touching the ground level. The ground's untracked
+files, dependencies included, are copied into it. --copy makes an
+independent copy of the repository instead, where the disk can clone
+it instantly.
+Landing and deleting are done from a terminal on the ground level: a
+floor is never landed or deleted from within itself. A land refuses
+uncommitted work on the floor or on the ground, and a merge that
+conflicts, saying which files; commit or resolve, then land again.
+Landing deletes the floor and keeps its branch unless --keep-floor.

@@ -1,0 +1,11 @@
+Usage:
+  maestri connect "From" "To" [--agent|--band|--note|--fichario|--portal]
+                                                       (Maestro only) Wire two things together (agent, band, note, fichário or portal)
+
+Maestro Mode only. Both ends are matched by name, exactly as
+`maestri list` prints them. Either end can be an agent, a band, a
+note, a fichário or a portal. A rope to a band reaches every member.
+When two kinds share a name, a flag right after a name says which
+it is: maestri connect "Soundcheck" "Setlist" --note.
+A portal wires only to an agent or a band, and a fichário only to
+an agent or a band.

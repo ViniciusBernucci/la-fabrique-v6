@@ -1,0 +1,53 @@
+Usage:
+  maestri arrange "Name" [--name N] [--icon I] [--color C] [--agent | --note | --band | --fichario]
+                                                       Rename an agent, note, band or fichário you reach, or give it an icon or a color
+  maestri arrange                                      Show the look of everything you may arrange
+
+Arranges what an element is called and how it looks, never what it
+holds: --name renames it in place, nothing restarts. You arrange
+yourself; as the Maestro, a teammate or band you reach; and any
+note you are connected to that the user has not locked.
+Style what you create (recruit, note create and band create take
+the same --icon and --color). Restyle what is already on the
+canvas only when the user asks: its look may be theirs.
+A new name that is taken gets the canvas's next "#2" on an agent and
+is refused on a band, a note or a fichário; the reply gives the name
+to use from then on, and teammates find it there after `maestri
+list`. Agent and band names can't contain "@" (it addresses other
+workspaces); any name runs to 80 characters. A fichário takes only
+--name.
+Pick what fits the job, or leave it out. "default" puts an icon or
+a color back as it was. --icon also takes one emoji, and --color a
+hex color like #3A7BD5, though the names below suit the canvas
+best. A name shared by an agent, a note, a band or a fichário
+needs --agent, --note, --band or --fichario.
+
+Agents:
+    icons: terminal, sparkle, brain, seal, bubble.left.and.bubble.right,
+           gearshape, rectangle.portrait, server.rack, globe.americas,
+           hammer, wrench, bolt, cpu, memorychip, laptopcomputer,
+           desktopcomputer, paintbrush, folder, doc.text, cube,
+           shield.checkered, eye, wand.and.stars, theatermasks,
+           person.text.rectangle, lightbulb, leaf, flask, graduationcap,
+           books.vertical, chart.bar, antenna.radiowaves.left.and.right,
+           pencil.and.ruler, testtube.2, stethoscope, music.note,
+           music.quarternote.3, camera, gamecontroller, flag
+    colors: blue, red, green, orange, purple, pink, cyan, yellow
+Bands:
+    icons: person.3, person.2, music.microphone, music.mic, figure.dance,
+           figure.socialdance, guitars, pianokeys, pianokeys.inverse,
+           metronome, tuningfork, music.note, music.quarternote.3,
+           music.note.list, headphones, hifispeaker, amplifier, waveform,
+           recordingtape, radio, terminal, sparkle, brain, seal,
+           bubble.left.and.bubble.right, gearshape, rectangle.portrait,
+           server.rack, globe.americas, hammer, wrench, bolt, cpu,
+           memorychip, laptopcomputer, desktopcomputer, paintbrush, folder,
+           doc.text, cube, shield.checkered, eye, wand.and.stars,
+           theatermasks, person.text.rectangle, lightbulb, leaf, flask,
+           graduationcap, books.vertical, chart.bar,
+           antenna.radiowaves.left.and.right, pencil.and.ruler, testtube.2,
+           stethoscope, camera, gamecontroller, flag
+    colors: blue, red, green, orange, purple, pink, cyan, yellow
+Notes (no icon):
+    colors: yellow, pink, blue, green, orange, purple, white, charcoal,
+            slate, midnight

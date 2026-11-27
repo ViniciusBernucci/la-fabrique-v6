@@ -1,0 +1,54 @@
+{
+  "fix-co-comercial-obras": {
+    "backendPort": 9081,
+    "backendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/app/fix-co-comercial-obras",
+    "frontendPort": 4202,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/intranetNova/fix-co-comercial-obras",
+    "ngServePid": "27616",
+    "ngServeLogPath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees/logs/fix-co-comercial-obras-ng-serve.log"
+  },
+  "wdx6zfbnen-valor-final": {
+    "frontendPort": 4206,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees",
+    "backendPort": 9087,
+    "backendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/app/wdx6zfbnen-valor-final"
+  },
+  "feat-co-vincular-contrato": {
+    "backendPort": 9088,
+    "backendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/app/feat-co-vincular-contrato",
+    "frontendPort": 4207,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/intranetNova/feat-co-vincular-contrato",
+    "ngServePid": "27360",
+    "ngServeLogPath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees/logs/feat-co-vincular-contrato-ng-serve.log"
+  },
+  "feat-co-acordo-cliente": {
+    "backendPort": 9089,
+    "backendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/app/feat-co-acordo-cliente",
+    "frontendPort": 4208,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/intranetNova/feat-co-acordo-cliente",
+    "ngServePid": "24340",
+    "ngServeLogPath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees/logs/feat-co-acordo-cliente-ng-serve.log"
+  },
+  "fix-co-obra-erro-orcamento": {
+    "backendPort": 9090,
+    "backendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/app/fix-co-obra-erro-orcamento",
+    "frontendPort": 4209,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/intranetNova/fix-co-obra-erro-orcamento",
+    "ngServePid": "20164",
+    "ngServeLogPath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees/logs/fix-co-obra-erro-orcamento-ng-serve.log"
+  },
+  "fix-co-obra-layout": {
+    "frontendPort": 4210,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/intranetNova/fix-co-obra-layout",
+    "ngServePid": "32608",
+    "ngServeLogPath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees/logs/fix-co-obra-layout-ng-serve.log"
+  },
+  "feat-co-obra-vinculo-cascata": {
+    "backendPort": 9091,
+    "backendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/app/feat-co-obra-vinculo-cascata",
+    "frontendPort": 4211,
+    "frontendWorktreePath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/orca/intranetNova/feat-co-obra-vinculo-cascata",
+    "ngServePid": "26848",
+    "ngServeLogPath": "C:/Users/vinicius.silva/Documents/Documentos/00 - Dev/docker-intranet/orca-worktrees/logs/feat-co-obra-vinculo-cascata-ng-serve.log"
+  }
+}

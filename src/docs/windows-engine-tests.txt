@@ -1,0 +1,123 @@
+test_cycle_and_path_forbidden
+.
+----------------------------------------------------------------------
+Ran 1 test in 54.913s
+
+OK
+
+test_duplicate_metadata_and_content_revision
+.
+----------------------------------------------------------------------
+Ran 1 test in 53.023s
+
+OK
+
+test_failed_test_blocks
+EE
+======================================================================
+ERROR: test_failed_test_blocks (test_engine.EngineTest.test_failed_test_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vinicius.silva\Documents\Codex\2026-11-27\new-chat\work\LaFabriqueV6\tests\test_engine.py", line 46, in test_failed_test_blocks
+    self.accept_plan();d=json.loads(self.lf('next-task','--issue','abc123','--task','FE-01').stdout);w=pathlib.Path(d['worktree']);(w/'app.txt').write_text('wrong\n');self.git('add','app.txt',cwd=w);self.git('commit','-m','bad',cwd=w);h=self.git('rev-parse','HEAD',cwd=w).stdout.strip();p=pathlib.Path(d['result']);p.write_text(json.dumps({'run_id':d['run_id'],'issue_id':'abc123','revision':1,'task_id':'FE-01','outcome':'SUCCESS','commit_sha':h,'reason':''}));self.assertNotEqual(self.lf('accept-task','--issue','abc123','--run',d['run_id'],'--file',p,check=False).returncode,0);self.assertEqual(self.issue()['state'],'BLOCKED')
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\Documents\Codex\2026-11-27\new-chat\work\LaFabriqueV6\tests\test_engine.py", line 17, in lf
+    def lf(self,*args,check=True):return run([LF,*args,'--project','intranet'],env=self.env,check=check)
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\Documents\Codex\2026-11-27\new-chat\work\LaFabriqueV6\tests\test_engine.py", line 7, in run
+    p=subprocess.run([str(x) for x in args],cwd=cwd,env=env,text=True,encoding='utf-8',capture_output=True,timeout=60)
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 1220, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 1644, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\vinicius.silva\\Documents\\Codex\\2026-11-27\\new-chat\\work\\LaFabriqueV6\\bin\\lf.exe', 'accept-task', '--issue', 'abc123', '--run', 'lf-c9b46ea8939396f0be752e92', '--file', 'C:\\Users\\VINICI~1.SIL\\AppData\\Local\\Temp\\tmpz4c1wfeg\\home\\projects\\intranet\\issues\\abc123\\rev-1\\runs\\lf-c9b46ea8939396f0be752e92\\result.json', '--project', 'intranet']' timed out after 60 seconds
+
+======================================================================
+ERROR: test_failed_test_blocks (test_engine.EngineTest.test_failed_test_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] O arquivo já está sendo usado por outro processo: 'C:\\Users\\VINICI~1.SIL\\AppData\\Local\\Temp\\tmpz4c1wfeg\\home\\projects\\intranet\\state.sqlite3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\vinicius.silva\Documents\Codex\2026-11-27\new-chat\work\LaFabriqueV6\tests\test_engine.py", line 15, in tearDown
+    def tearDown(self): self.tmp.cleanup()
+                        ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinicius.silva\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] O arquivo já está sendo usado por outro processo: 'C:\\Users\\VINICI~1.SIL\\AppData\\Local\\Temp\\tmpz4c1wfeg\\home\\projects\\intranet\\state.sqlite3'
+
+----------------------------------------------------------------------
+Ran 1 test in 106.546s
+
+FAILED (errors=2)
+
+test_full_local_slice
+.
+----------------------------------------------------------------------
+Ran 1 test in 121.702s
+
+OK
+
+test_jira_adf
+.
+----------------------------------------------------------------------
+Ran 1 test in 22.915s
+
+OK
+
+test_missing_not_deleted
+.
+----------------------------------------------------------------------
+Ran 1 test in 26.344s
+
+OK
+
+test_no_live_dispatch_default_and_pause
+.
+----------------------------------------------------------------------
+Ran 1 test in 33.176s
+
+OK
+
+test_out_of_scope_commit_blocked
+.
+----------------------------------------------------------------------
+Ran 1 test in 76.145s
+
+OK
+
+test_parallel_roles_and_dependency
+.
+----------------------------------------------------------------------
+Ran 1 test in 63.121s
+
+OK
+
+test_stale_plan_rejected
+.
+----------------------------------------------------------------------
+Ran 1 test in 20.816s
+
+OK

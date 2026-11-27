@@ -1,0 +1,32 @@
+Usage:
+  maestri band create "Name" ["Agent" ...] [--without-me] [--floor F] [--workspace W] [--icon I] [--color C]
+                                                       (Maestro only) Gather your team into a band: on your floor, everyone connected to you, or only the agents named; you are in it unless --without-me. --floor and --workspace gather the team you reach there instead
+  maestri band add "Band" "Agent"                      (Maestro only) Bring a connected agent into a band; it joins everything the band is connected to
+  maestri band remove "Band" "Agent"                   (Maestro only) Take an agent out of a band; it keeps running, with its connections
+  maestri band dissolve "Band"                         (Maestro only) Break up a band; every member keeps running, with its connections
+
+Maestro Mode only. Only create a band when the user asks for one:
+recruits are easier to follow as separate terminals on the canvas.
+A band is a team shown as one node on the canvas: every member
+reaches every other, and a member who joins later is wired to
+everything the band is connected to. A band lives on one floor,
+and a terminal is in one band at a time.
+With no names, `band create` gathers everyone connected to you on
+your floor who is not in another band. Name agents to split your
+team into several bands. --without-me leaves you out, so you can
+coordinate several bands from outside them.
+--floor and --workspace aim it where `recruit` puts a team: another
+floor ("Ground" for the ground level), or another workspace (its
+ground, or --floor there). It gathers the agents you reach on that
+floor. Anywhere but your own floor, you coordinate the band from
+outside. A band in another
+workspace is named "Band @ Workspace", as `maestri list` shows it,
+and `band add`, `band remove`, `band dissolve`, `arrange` and
+`recruit --band` all take that name.
+You can only gather agents you are connected to, and only change
+bands you are in or connected to. Nothing here stops an agent:
+removing and dissolving return members to the canvas, running.
+A band left with one member dissolves on its own.
+`maestri list` shows your bands and who is in each.
+--icon and --color give the new band a look, from the band choices
+`maestri arrange --help` lists.

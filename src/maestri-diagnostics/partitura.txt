@@ -1,0 +1,38 @@
+Usage:
+  maestri partitura list                               (Maestro only) List the user's partituras: saved layouts of agents, notes and connections
+  maestri partitura insert "Name" [--floor F] [--workspace W]
+                                                       (Maestro only) Place a partitura in a free spot and connect you to its agents
+  maestri partitura create "Name" ["Agent" ...] [--without-me] [--commands on|off] [--note-text on|off] [--chat-history on|off] [--description D] [--icon I] [--color C] [--scope current|global]
+                                                       (Maestro only) Save you and your team on your floor, or only the agents named, as a partitura
+  maestri partitura update "Name" ["Agent" ...] [--without-me] [--commands on|off] [--note-text on|off] [--chat-history on|off] [--name N] [--description D] [--icon I] [--color C] [--scope current|global]
+                                                       (Maestro only) Save your team again into a partitura, or change its details. Only when the user asks
+  maestri partitura delete "Name"                      (Maestro only) Delete a partitura from the user's library. Only when the user asks
+
+Maestro Mode only. A partitura is a layout the user saved: agents
+with their roles and commands, bands, notes, portals and the ropes
+between them. Prefer placing one the user saved over recruiting the
+same team by hand.
+`insert` lands it beside you on your floor, or below the content of
+the floor --floor and --workspace aim it at, as `recruit` places a
+teammate ("Ground" for the ground level). You are connected to its
+Maestros when it has any, since they run their team, else to every
+agent and band in it. The reply names what was placed; its agents
+start right away.
+`create` saves you (unless --without-me) and everyone you reach on
+your floor, or only the agents and bands named, with the bands
+they are in and the notes, fichários and portals wired to them. A
+band is saved whole. --commands, --note-text and --chat-history
+take on or off, as the save sheet's toggles: commands and note
+text on, chat history off by default. It belongs to this
+workspace unless --scope global. It never overwrites an
+existing partitura.
+`update` saves your team again into a partitura, as `create`
+captures it, keeping its identity. --name, --description,
+--icon, --color and --scope change only those details; add
+agents or --without-me to save the team too. A toggle off clears
+that part from the saved partitura; on saves the team again,
+since only the live team has it.
+--icon and --color take the agent choices `maestri arrange
+--help` lists, or default.
+`update` and `delete` only when the user asks; deleting one
+leaves what it placed.

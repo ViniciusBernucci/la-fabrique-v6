@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "project": "intranet",
+  "factory_version": "6.0.0-dev.1",
+  "python": "python",
+  "intake": {"provider":"clickup","workspace_id":"90132843215","assignee_id":"PREENCHER_ID_NUMERICO","status":"EM PROGRESSO"},
+  "repositories": {},
+  "test_suites": {},
+  "maestri": {"verified":false,"executable":"maestri","planner":"LF Tech Lead","timeout_seconds":900},
+  "worktree_root": "PREENCHER_CAMINHO_ABSOLUTO_FORA_DOS_REPOS",
+  "live_enabled": false,
+  "observer_interval_minutes": 60,
+  "environment_adapter": "orca-worktrees",
+  "environment_verified": false,
+  "allow_remote_delete": false,
+  "allow_remote_publication": false,
+  "notes": {}
+}

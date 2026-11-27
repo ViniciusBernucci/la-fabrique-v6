@@ -1,0 +1,27 @@
+Usage:
+  maestri ask "Agent Name" "prompt"                    Send a message to a connected agent
+  maestri ask --batch '{"A": "prompt", "B": "prompt"}'  Ask multiple agents in parallel; returns a JSON array once all finish
+  maestri ask "Agent Name" --raw "2\n"                Send raw input to an agent's terminal (interactive menus, or raw shell commands); returns the resulting terminal text. Escapes: \n Enter, \t Tab, \e ESC, \xNN byte (\x03 = Ctrl-C). Special keys are ESC sequences, e.g. \e[A up arrow, \e[Z Shift-Tab
+
+`ask` blocks until the target agent goes idle, so scale your Bash tool
+timeout to the work: about 1 minute for something easy, up to 10 for a
+real task. If the timeout expires, do NOT re-send the prompt. Run
+`maestri check "Agent Name"` to see the progress, then wait again.
+The ask back pattern: tell the agent to report with
+`maestri ask "Your Name" "<result>"` when it finishes. Its reply
+resolves your waiting `ask` and arrives in full, instead of being
+clipped to whatever fits on one screen.
+An agent on an unloaded floor or workspace is woken; if the reply
+says it is still starting, ask again.
+--batch takes a JSON map of agent name to prompt, runs every target in
+parallel, and returns a JSON array of {name, output} once all of them
+are done. Batch prompts use standard JSON string escaping and nothing
+else: \n is a newline, \\n is the literal pair. Targets must be
+distinct, and an agent that could not be reached comes back as
+{name, error}. Set the timeout to fit the slowest task in the batch.
+--raw types bytes straight into the terminal, for interactive menus and
+prompts that `ask` cannot drive. Escapes: \n Enter, \t Tab, \e ESC,
+\xNN byte (\x03 = Ctrl-C). Special keys are ESC sequences, e.g. \e[A
+up arrow, \e[Z Shift-Tab.
+Prompt arguments decode \n to a newline and \t to a tab. Double the
+backslash to send the characters literally: \\n delivers \n.

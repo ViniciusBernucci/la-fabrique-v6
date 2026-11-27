@@ -1,0 +1,20 @@
+Usage:
+  maestri routine list                                 (Maestro only) List this workspace's routines
+  maestri routine show "Name"                          (Maestro only) Show a routine's full detail
+  maestri routine create "Name" --command "..." <schedule>
+                                                       (Maestro only) Schedule a command (default target: this terminal)
+  maestri routine edit "Name" [flags]                  (Maestro only) Modify a routine
+  maestri routine enable "Name" | disable "Name"       (Maestro only) Pause or resume a routine
+  maestri routine run "Name"                           (Maestro only) Fire a routine immediately
+  maestri routine delete "Name"                        (Maestro only) Remove a routine (destructive)
+                                                       Schedules: --every 30m | --daily 09:00 | --weekly mon,fri@09:00 | --once "2026-06-20 15:00"
+                                                       Options: --terminal "Name" | --reminder | --count N | --until DATE | --pre-run "..." | --no-notify | --disabled
+                                                       --pre-run output is inserted where the command contains the {{output}} placeholder
+
+Maestro Mode only. A routine fires a command into a terminal on a
+schedule; without --terminal it targets this one.
+Exactly one schedule is required: --every, --daily, --weekly, or --once.
+--reminder delivers the text to the user instead of running it as a
+command. --pre-run runs first and its output replaces the {{output}}
+placeholder in the command.
+`delete` is destructive. Only run it when the user explicitly asks.

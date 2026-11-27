@@ -1,0 +1,2 @@
+# LF — 04 Correção de PR
+@Maestro: confira Issue `CORRECAO_PR` realmente autorizada, a rodada de comentários da mesma PR e o estado Git verificado. Dê prioridade na próxima vaga livre, sem interromper execuções. Peça replanejamento focalizado ao Tech Lead e implemente correções na **branch/PR originais** por worktrees isoladas; teste, revise e registre evidências/benchmark. Não conclua por merge presumido.

@@ -1,0 +1,7 @@
+Usage:
+  maestri list                                         List connected agents, notes, and portals
+
+Run this first: `ask`, `check`, `note`, and `portal` all match on the
+exact names it prints, and your own name is under `You:`.
+Only the agents, notes, and portals connected to you are listed. Ask the
+user to wire up anything missing.

@@ -1,0 +1,10 @@
+
+# Logs e arquivos temporários
+*.log
+docs/orca-worktrees/logs/
+__pycache__/
+*.pyc
+node_modules/
+vendor/
+.env
+.env.*

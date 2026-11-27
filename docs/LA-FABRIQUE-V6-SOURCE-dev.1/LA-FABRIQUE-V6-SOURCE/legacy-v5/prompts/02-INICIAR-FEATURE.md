@@ -1,0 +1,2 @@
+# LF — 02 Iniciar feature a partir do ClickUp
+@Maestro: selecione a Issue ID `SUBSTITUIR_PELO_ID`. Leia o manifesto, a versão da fonte, o parecer de intake e os arquivos `ISSUE.md`, `PRD.md` e `MAESTRO-BRIEF.md`. Confira que não é uma versão já planejada e que existe contrato aprovado para esta revisão. Se não existir, pare com `AGUARDANDO_AUTORIZACAO`; não simule aprovação. Se sim, acione LF Tech Lead com `lf-tech-lead`; depois organize subtarefas FE/BE em Andares isolados conforme gates e dependências. Instrumente execução em observabilidade.

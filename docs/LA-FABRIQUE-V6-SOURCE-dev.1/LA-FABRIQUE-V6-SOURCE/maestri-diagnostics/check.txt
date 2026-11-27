@@ -1,0 +1,6 @@
+Usage:
+  maestri check "Agent Name"                           Read the agent's current terminal output
+
+Prints what the agent's terminal is showing right now without sending
+anything. Use it to see whether earlier work finished, or to follow a
+long task while it runs.

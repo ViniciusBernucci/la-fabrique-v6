@@ -1,0 +1,39 @@
+services:
+  app:
+    image: back_intranet
+    container_name: intranet-${WORKTREE_KEY}-app
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      INTRANET_TESTES_LOCAIS: "1"
+      # Bind mount do Windows é bem mais lento que o checkout principal (volume nativo do
+      # container) para I/O de muitos arquivos pequenos; o default do Composer (300s por
+      # processo) estoura ao descompactar pacotes grandes (ex.: aws/aws-sdk-php).
+      COMPOSER_PROCESS_TIMEOUT: "1800"
+    volumes:
+      - ${BACKEND_WORKTREE_PATH}:/var/www
+      - ${PHP_FPM_CONF_PATH}:/usr/local/etc/php-fpm.d/zz-local.conf:ro
+    networks:
+      laravel_network:
+        aliases:
+          - app-${WORKTREE_KEY}
+
+  web:
+    image: nginx:latest
+    container_name: intranet-${WORKTREE_KEY}-web
+    # nginx resolve o alias "app-${WORKTREE_KEY}" uma única vez na subida (fastcgi_pass estático);
+    # se o container "app" ainda não registrou o alias na rede nesse instante, nginx sai com erro.
+    # `unless-stopped` faz o Docker reiniciar e tentar de novo em vez de deixar morto.
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT}:80"
+    volumes:
+      - ${BACKEND_WORKTREE_PATH}:/var/www
+      - ${NGINX_CONF_PATH}:/etc/nginx/conf.d/default.conf
+    networks:
+      - laravel_network
+
+networks:
+  laravel_network:
+    external: true
+    name: ${MAIN_NETWORK_NAME}

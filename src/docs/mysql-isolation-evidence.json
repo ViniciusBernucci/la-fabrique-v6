@@ -1,0 +1,9 @@
+{
+  "issue": "LF-OFFLINE-DB",
+  "container": "5806f52823bf47c12a04e94db4a235e80cb246ed0a883b05b30f46b9bdc5c925",
+  "image": "sha256:6f19538dd7d235eca1d38163bdb4124d5b52a7bcae4ed20c8dd35af64dbd1434",
+  "network": "none",
+  "data": "tmpfs",
+  "write_read": "PASS",
+  "cleanup": "PASS"
+}
